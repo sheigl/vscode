@@ -25,6 +25,15 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop.glm-5.3-flash:Maya-L-IQ3_S",
+    "name": "desktop.glm-5.3-flash:Maya-L-IQ3_S",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop.lfm2.5-vl",
     "name": "desktop.lfm2.5-vl",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
