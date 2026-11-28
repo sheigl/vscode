@@ -1,14 +1,5 @@
 [
   {
-    "id": "clyde",
-    "name": "clyde",
-    "url": "https://server.tailc63ae8.ts.net:4444/v1",
-    "toolCalling": true,
-    "vision": true,
-    "maxInputTokens": 81920,
-    "maxOutputTokens": 16384
-  },
-  {
     "id": "desktop.comfyui_auto",
     "name": "desktop.comfyui_auto",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -203,6 +194,15 @@
   {
     "id": "desktop2.gemma-4-26b-a4b:Q4_K_M",
     "name": "desktop2.gemma-4-26b-a4b:Q4_K_M",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.gemma4-26b-a4b-qat-uncensored-hauhaucs-balanced-q4_k_m",
+    "name": "desktop2.gemma4-26b-a4b-qat-uncensored-hauhaucs-balanced-q4_k_m",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
