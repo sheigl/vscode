@@ -178,6 +178,24 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop.inkling",
+    "name": "desktop.inkling",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 1032192,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.inkling-2-mini:Q4_K_M",
+    "name": "desktop.inkling-2-mini:Q4_K_M",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 1032192,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop.lfm2.5-vl",
     "name": "desktop.lfm2.5-vl",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
