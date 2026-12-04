@@ -286,6 +286,15 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop.qwen3.8-flash-next:IQ3_S-llamacpp",
+    "name": "desktop.qwen3.8-flash-next:IQ3_S-llamacpp",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 114688,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop.qwen3.8-flash-next:Q5_K_L-swift",
     "name": "desktop.qwen3.8-flash-next:Q5_K_L-swift",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -297,6 +306,33 @@
   {
     "id": "desktop.qwen3.8-flash-next:Q5_K_L-swift-2gpu",
     "name": "desktop.qwen3.8-flash-next:Q5_K_L-swift-2gpu",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 114688,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.qwen38-iq3s-llamacpp",
+    "name": "desktop.qwen38-iq3s-llamacpp",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 114688,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.qwen4-35b-a3b:Q6_K_XL",
+    "name": "desktop.qwen4-35b-a3b:Q6_K_XL",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 114688,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.qwen4-q6",
+    "name": "desktop.qwen4-q6",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
