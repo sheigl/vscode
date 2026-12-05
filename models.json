@@ -322,12 +322,66 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop.qwen4-35b-a3b:Q4_K_XL-3b580",
+    "name": "desktop.qwen4-35b-a3b:Q4_K_XL-3b580",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.qwen4-35b-a3b:Q4_K_XL-b580x2",
+    "name": "desktop.qwen4-35b-a3b:Q4_K_XL-b580x2",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop.qwen4-35b-a3b:Q6_K_XL",
     "name": "desktop.qwen4-35b-a3b:Q6_K_XL",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 114688,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.qwen4-35b-a3b:Q6_K_XL-b65",
+    "name": "desktop.qwen4-35b-a3b:Q6_K_XL-b65",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.qwen4-35b-a3b:Q6_K_XL-b70",
+    "name": "desktop.qwen4-35b-a3b:Q6_K_XL-b70",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.qwen4-q4-3b580",
+    "name": "desktop.qwen4-q4-3b580",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.qwen4-q4-b580x2",
+    "name": "desktop.qwen4-q4-b580x2",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
   {
@@ -336,7 +390,25 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 114688,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.qwen4-q6-b65",
+    "name": "desktop.qwen4-q6-b65",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.qwen4-q6-b70",
+    "name": "desktop.qwen4-q6-b70",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
   {
@@ -421,18 +493,14 @@
     "name": "desktop2.fara1.5-9b",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
-    "vision": true,
-    "maxInputTokens": 114688,
-    "maxOutputTokens": 16384
+    "vision": false
   },
   {
     "id": "desktop2.fara1.5-dflash",
     "name": "desktop2.fara1.5-dflash",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
-    "vision": true,
-    "maxInputTokens": 49152,
-    "maxOutputTokens": 16384
+    "vision": false
   },
   {
     "id": "desktop2.fara1.5:dflash",
@@ -448,9 +516,7 @@
     "name": "desktop2.gemma-4-12b",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
-    "vision": true,
-    "maxInputTokens": 16384,
-    "maxOutputTokens": 16384
+    "vision": false
   },
   {
     "id": "desktop2.gemma-4-12b:q5",
@@ -502,9 +568,7 @@
     "name": "desktop2.gemma-4:12b",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
-    "vision": true,
-    "maxInputTokens": 16384,
-    "maxOutputTokens": 16384
+    "vision": false
   },
   {
     "id": "desktop2.gemma-4:26b",
@@ -581,18 +645,14 @@
     "name": "desktop2.lfm-vl",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
-    "vision": true,
-    "maxInputTokens": 16384,
-    "maxOutputTokens": 16384
+    "vision": false
   },
   {
     "id": "desktop2.lfm2.5-vl",
     "name": "desktop2.lfm2.5-vl",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
-    "vision": true,
-    "maxInputTokens": 16384,
-    "maxOutputTokens": 16384
+    "vision": false
   },
   {
     "id": "desktop2.lfm2.5-vl-3b",
