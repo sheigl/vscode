@@ -647,6 +647,33 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop2.qwen4",
+    "name": "desktop2.qwen4",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 114688,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.qwen4-35b-a3b",
+    "name": "desktop2.qwen4-35b-a3b",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 114688,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.qwen4-35b-a3b-ud-q4_k_xl",
+    "name": "desktop2.qwen4-35b-a3b-ud-q4_k_xl",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 114688,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop2.sheetsage2",
     "name": "desktop2.sheetsage2",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
