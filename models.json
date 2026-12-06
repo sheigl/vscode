@@ -144,6 +144,13 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop.ace-step",
+    "name": "desktop.ace-step",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false
+  },
+  {
     "id": "desktop.comfyui_auto",
     "name": "desktop.comfyui_auto",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -158,6 +165,13 @@
     "vision": true,
     "maxInputTokens": 183616,
     "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.heartmula",
+    "name": "desktop.heartmula",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false
   },
   {
     "id": "desktop.inkling",
@@ -203,6 +217,13 @@
     "vision": true,
     "maxInputTokens": 16384,
     "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.minimax-music3",
+    "name": "desktop.minimax-music3",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false
   },
   {
     "id": "desktop.muse-q8",
@@ -256,6 +277,15 @@
     "toolCalling": true,
     "vision": true,
     "maxInputTokens": 376832,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.qwen3.8-flash-next:IQ3_S-4gpu",
+    "name": "desktop.qwen3.8-flash-next:IQ3_S-4gpu",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 114688,
     "maxOutputTokens": 16384
   },
   {
@@ -349,6 +379,20 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop.sheetsage2",
+    "name": "desktop.sheetsage2",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false
+  },
+  {
+    "id": "desktop.stable-audio",
+    "name": "desktop.stable-audio",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false
+  },
+  {
     "id": "desktop.swift-1.5-qwen3.8-27b:Q4_K_M-3b580",
     "name": "desktop.swift-1.5-qwen3.8-27b:Q4_K_M-3b580",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -394,6 +438,20 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop.yue2-bf16",
+    "name": "desktop.yue2-bf16",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false
+  },
+  {
+    "id": "desktop.yue2-q8",
+    "name": "desktop.yue2-q8",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false
+  },
+  {
     "id": "desktop2.ace-step",
     "name": "desktop2.ace-step",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -413,8 +471,8 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 16384,
-    "maxOutputTokens": 16384
+    "maxInputTokens": 8192,
+    "maxOutputTokens": 8192
   },
   {
     "id": "desktop2.fara1.5",
@@ -543,6 +601,24 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop2.gemma4-pii",
+    "name": "desktop2.gemma4-pii",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.gemma4-pii-q5",
+    "name": "desktop2.gemma4-pii-q5",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop2.granite-4.1-3b",
     "name": "desktop2.granite-4.1-3b",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -620,8 +696,44 @@
     "vision": false
   },
   {
-    "id": "desktop2.qwen3-4b",
-    "name": "desktop2.qwen3-4b",
+    "id": "desktop2.pii-systemone",
+    "name": "desktop2.pii-systemone",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.pii-systemone-gemma4:e2b",
+    "name": "desktop2.pii-systemone-gemma4:e2b",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.pii-systemone-gemma4:e2b-q8",
+    "name": "desktop2.pii-systemone-gemma4:e2b-q8",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.pii-systemone-q5",
+    "name": "desktop2.pii-systemone-q5",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.pii-systemone-q8",
+    "name": "desktop2.pii-systemone-q8",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": false,
@@ -772,7 +884,7 @@
     "name": "go.deepseek-v4.1-flash",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
-    "vision": false
+    "vision": true
   },
   {
     "id": "go.gemini-4-argon",
@@ -966,7 +1078,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 245760,
+    "maxInputTokens": 114688,
     "maxOutputTokens": 16384
   },
   {
