@@ -217,6 +217,15 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop.qwen4-35b-a3b:Q6_K_XL-b580x2",
+    "name": "desktop.qwen4-35b-a3b:Q6_K_XL-b580x2",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop.qwen4-35b-a3b:Q6_K_XL-b65",
     "name": "desktop.qwen4-35b-a3b:Q6_K_XL-b65",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -240,6 +249,15 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.qwen4-q6-b580x2",
+    "name": "desktop.qwen4-q6-b580x2",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
     "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
@@ -978,8 +996,8 @@
     "name": "qwen3.8-flash-next",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
-    "vision": false,
-    "maxInputTokens": 147456,
+    "vision": true,
+    "maxInputTokens": 114688,
     "maxOutputTokens": 16384
   },
   {
