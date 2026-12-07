@@ -1073,8 +1073,8 @@
     "maxOutputTokens": 16384
   },
   {
-    "id": "qwen",
-    "name": "qwen",
+    "id": "qwen3.8-flash-next",
+    "name": "qwen3.8-flash-next",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
