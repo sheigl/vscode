@@ -158,6 +158,15 @@
     "vision": false
   },
   {
+    "id": "desktop.gemma4-pii-v2",
+    "name": "desktop.gemma4-pii-v2",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop.heartmula",
     "name": "desktop.heartmula",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -179,6 +188,24 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": false
+  },
+  {
+    "id": "desktop.pii-systemone-v2",
+    "name": "desktop.pii-systemone-v2",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.pii-systemone-v2:q8",
+    "name": "desktop.pii-systemone-v2:q8",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
   },
   {
     "id": "desktop.qwen3.8-27b:UD-Q6_K_L",
@@ -669,35 +696,8 @@
     "maxOutputTokens": 16384
   },
   {
-    "id": "desktop2.qwen4",
-    "name": "desktop2.qwen4",
-    "url": "https://server.tailc63ae8.ts.net:4444/v1",
-    "toolCalling": true,
-    "vision": true,
-    "maxInputTokens": 245760,
-    "maxOutputTokens": 16384
-  },
-  {
-    "id": "desktop2.qwen4-35b-a3b",
-    "name": "desktop2.qwen4-35b-a3b",
-    "url": "https://server.tailc63ae8.ts.net:4444/v1",
-    "toolCalling": true,
-    "vision": true,
-    "maxInputTokens": 245760,
-    "maxOutputTokens": 16384
-  },
-  {
     "id": "desktop2.qwen4-35b-a3b-q6",
     "name": "desktop2.qwen4-35b-a3b-q6",
-    "url": "https://server.tailc63ae8.ts.net:4444/v1",
-    "toolCalling": true,
-    "vision": true,
-    "maxInputTokens": 245760,
-    "maxOutputTokens": 16384
-  },
-  {
-    "id": "desktop2.qwen4-35b-a3b-ud-q4_k_xl",
-    "name": "desktop2.qwen4-35b-a3b-ud-q4_k_xl",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
