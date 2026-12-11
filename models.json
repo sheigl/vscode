@@ -226,6 +226,15 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop.qwen3.8-flash-next:UD-Q6_K_XL-2gpu",
+    "name": "desktop.qwen3.8-flash-next:UD-Q6_K_XL-2gpu",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 114688,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop.qwen4-35b-a3b-unbound:Q6_K-b70",
     "name": "desktop.qwen4-35b-a3b-unbound:Q6_K-b70",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
