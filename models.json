@@ -174,15 +174,6 @@
     "vision": false
   },
   {
-    "id": "desktop.liquid-d1:3b",
-    "name": "desktop.liquid-d1:3b",
-    "url": "https://server.tailc63ae8.ts.net:4444/v1",
-    "toolCalling": true,
-    "vision": true,
-    "maxInputTokens": 16384,
-    "maxOutputTokens": 16384
-  },
-  {
     "id": "desktop.minimax-music3",
     "name": "desktop.minimax-music3",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -208,15 +199,6 @@
     "maxOutputTokens": 16384
   },
   {
-    "id": "desktop.qwen3.8-27b:UD-Q6_K_L",
-    "name": "desktop.qwen3.8-27b:UD-Q6_K_L",
-    "url": "https://server.tailc63ae8.ts.net:4444/v1",
-    "toolCalling": true,
-    "vision": true,
-    "maxInputTokens": 376832,
-    "maxOutputTokens": 16384
-  },
-  {
     "id": "desktop.qwen3.8-flash-next:IQ3_S-b65-2b580",
     "name": "desktop.qwen3.8-flash-next:IQ3_S-b65-2b580",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -235,24 +217,6 @@
     "maxOutputTokens": 16384
   },
   {
-    "id": "desktop.qwen4-35b-a3b:Q4_K_XL-b580x2",
-    "name": "desktop.qwen4-35b-a3b:Q4_K_XL-b580x2",
-    "url": "https://server.tailc63ae8.ts.net:4444/v1",
-    "toolCalling": true,
-    "vision": true,
-    "maxInputTokens": 245760,
-    "maxOutputTokens": 16384
-  },
-  {
-    "id": "desktop.qwen4-35b-a3b:Q6_K_XL-b580x2",
-    "name": "desktop.qwen4-35b-a3b:Q6_K_XL-b580x2",
-    "url": "https://server.tailc63ae8.ts.net:4444/v1",
-    "toolCalling": true,
-    "vision": true,
-    "maxInputTokens": 245760,
-    "maxOutputTokens": 16384
-  },
-  {
     "id": "desktop.qwen4-35b-a3b:Q6_K_XL-b65",
     "name": "desktop.qwen4-35b-a3b:Q6_K_XL-b65",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -264,24 +228,6 @@
   {
     "id": "desktop.qwen4-35b-a3b:Q6_K_XL-b70",
     "name": "desktop.qwen4-35b-a3b:Q6_K_XL-b70",
-    "url": "https://server.tailc63ae8.ts.net:4444/v1",
-    "toolCalling": true,
-    "vision": true,
-    "maxInputTokens": 245760,
-    "maxOutputTokens": 16384
-  },
-  {
-    "id": "desktop.qwen4-q4-b580x2",
-    "name": "desktop.qwen4-q4-b580x2",
-    "url": "https://server.tailc63ae8.ts.net:4444/v1",
-    "toolCalling": true,
-    "vision": true,
-    "maxInputTokens": 245760,
-    "maxOutputTokens": 16384
-  },
-  {
-    "id": "desktop.qwen4-q6-b580x2",
-    "name": "desktop.qwen4-q6-b580x2",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
@@ -328,15 +274,6 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": false
-  },
-  {
-    "id": "desktop.swift-1.5-qwen3.8-27b:Q4_K_M-2b580",
-    "name": "desktop.swift-1.5-qwen3.8-27b:Q4_K_M-2b580",
-    "url": "https://server.tailc63ae8.ts.net:4444/v1",
-    "toolCalling": true,
-    "vision": true,
-    "maxInputTokens": 16384,
-    "maxOutputTokens": 16384
   },
   {
     "id": "desktop.swift1.5-qwen3.8-27b-q4-1",
