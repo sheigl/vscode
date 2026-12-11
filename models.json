@@ -158,35 +158,8 @@
     "vision": false
   },
   {
-    "id": "desktop.deepseek-v4.1-flash-1017:Maya-S-IQ2_XXS-xemaya",
-    "name": "desktop.deepseek-v4.1-flash-1017:Maya-S-IQ2_XXS-xemaya",
-    "url": "https://server.tailc63ae8.ts.net:4444/v1",
-    "toolCalling": true,
-    "vision": false,
-    "maxInputTokens": 16384,
-    "maxOutputTokens": 16384
-  },
-  {
     "id": "desktop.gemma4-pii-v2",
     "name": "desktop.gemma4-pii-v2",
-    "url": "https://server.tailc63ae8.ts.net:4444/v1",
-    "toolCalling": true,
-    "vision": false,
-    "maxInputTokens": 16384,
-    "maxOutputTokens": 16384
-  },
-  {
-    "id": "desktop.glm-5.3-flash:Maya-L-IQ3_S",
-    "name": "desktop.glm-5.3-flash:Maya-L-IQ3_S",
-    "url": "https://server.tailc63ae8.ts.net:4444/v1",
-    "toolCalling": true,
-    "vision": false,
-    "maxInputTokens": 16384,
-    "maxOutputTokens": 16384
-  },
-  {
-    "id": "desktop.glm-5.3-flash:Maya-S-v2-IQ2_XXS",
-    "name": "desktop.glm-5.3-flash:Maya-S-v2-IQ2_XXS",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": false,
@@ -228,6 +201,15 @@
   {
     "id": "desktop.qwen3.8-flash-next:IQ3_S-b65-2b580",
     "name": "desktop.qwen3.8-flash-next:IQ3_S-b65-2b580",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 114688,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.qwen3.8-flash-next:Q5_K_L-swift-2gpu",
+    "name": "desktop.qwen3.8-flash-next:Q5_K_L-swift-2gpu",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
