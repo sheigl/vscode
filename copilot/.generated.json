@@ -12,6 +12,7 @@
     "vision.agent.md"
   ],
   "skills": [
+    "cartoon-style",
     "domain-driven-design",
     "feature-quality-review",
     "hf-cli",
