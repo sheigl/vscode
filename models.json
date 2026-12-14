@@ -652,6 +652,15 @@
     "vision": false
   },
   {
+    "id": "desktop2.omni-30b",
+    "name": "desktop2.omni-30b",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 49152,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop2.pii-systemone",
     "name": "desktop2.pii-systemone",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -694,6 +703,33 @@
     "toolCalling": true,
     "vision": false,
     "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.qwen3-omni",
+    "name": "desktop2.qwen3-omni",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 49152,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.qwen3-omni-30b",
+    "name": "desktop2.qwen3-omni-30b",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 49152,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.qwen3-omni-30b-a3b",
+    "name": "desktop2.qwen3-omni-30b-a3b",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 49152,
     "maxOutputTokens": 16384
   },
   {
