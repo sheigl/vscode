@@ -165,6 +165,13 @@
     "vision": false
   },
   {
+    "id": "desktop.comfyui_auto",
+    "name": "desktop.comfyui_auto",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false
+  },
+  {
     "id": "desktop.gemma4-pii-v2",
     "name": "desktop.gemma4-pii-v2",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -269,6 +276,15 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop.qwen4-35b-a3b-unbound:Q6_K-b65",
+    "name": "desktop.qwen4-35b-a3b-unbound:Q6_K-b65",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop.qwen4-35b-a3b-unbound:Q6_K-b70",
     "name": "desktop.qwen4-35b-a3b-unbound:Q6_K-b70",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -307,6 +323,15 @@
   {
     "id": "desktop.qwen4-q6-b70",
     "name": "desktop.qwen4-q6-b70",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.qwen4-unbound-q6-b65",
+    "name": "desktop.qwen4-unbound-q6-b65",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
