@@ -172,6 +172,24 @@
     "vision": false
   },
   {
+    "id": "desktop.deepseek-v4.1-flash-1214:UD-IQ3_S",
+    "name": "desktop.deepseek-v4.1-flash-1214:UD-IQ3_S",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.ds41-1214-iq3s",
+    "name": "desktop.ds41-1214-iq3s",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop.gemma4-pii-v2",
     "name": "desktop.gemma4-pii-v2",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
