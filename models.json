@@ -796,6 +796,78 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop2.qwen3.8-flash-next-iq3_s",
+    "name": "desktop2.qwen3.8-flash-next-iq3_s",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 1,
+    "maxOutputTokens": 8192
+  },
+  {
+    "id": "desktop2.qwen3.8-flash-next-iq3_s-sycl",
+    "name": "desktop2.qwen3.8-flash-next-iq3_s-sycl",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.qwen3.8-flash-next:IQ3_S",
+    "name": "desktop2.qwen3.8-flash-next:IQ3_S",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 1,
+    "maxOutputTokens": 8192
+  },
+  {
+    "id": "desktop2.qwen3.8-flash-next:IQ3_S-b580x3",
+    "name": "desktop2.qwen3.8-flash-next:IQ3_S-b580x3",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.qwen3.8-flash-next:IQ3_S-cuda",
+    "name": "desktop2.qwen3.8-flash-next:IQ3_S-cuda",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 1,
+    "maxOutputTokens": 8192
+  },
+  {
+    "id": "desktop2.qwen3.8-flash-next:IQ3_S-sycl",
+    "name": "desktop2.qwen3.8-flash-next:IQ3_S-sycl",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.qwen38-flash-next-iq3s",
+    "name": "desktop2.qwen38-flash-next-iq3s",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 1,
+    "maxOutputTokens": 8192
+  },
+  {
+    "id": "desktop2.qwen38-flash-next-iq3s-sycl",
+    "name": "desktop2.qwen38-flash-next-iq3s-sycl",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop2.qwen4-35b-a3b-q6",
     "name": "desktop2.qwen4-35b-a3b-q6",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
