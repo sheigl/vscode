@@ -217,7 +217,7 @@
     "name": "desktop.nemochonk",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
-    "vision": false,
+    "vision": true,
     "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
@@ -226,7 +226,7 @@
     "name": "desktop.nemochonk-nano",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
-    "vision": false,
+    "vision": true,
     "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
@@ -235,7 +235,7 @@
     "name": "desktop.nemochonk-nano-95b-a7b:UD-Q8_K_XL",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
-    "vision": false,
+    "vision": true,
     "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
@@ -719,7 +719,7 @@
     "name": "desktop2.nemochonk",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
-    "vision": false,
+    "vision": true,
     "maxInputTokens": 49152,
     "maxOutputTokens": 16384
   },
@@ -728,43 +728,34 @@
     "name": "desktop2.nemochonk-nano",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
-    "vision": false,
+    "vision": true,
     "maxInputTokens": 49152,
     "maxOutputTokens": 16384
   },
   {
-    "id": "desktop2.nemochonk-nano-95b-a7b:Q4_K_M",
-    "name": "desktop2.nemochonk-nano-95b-a7b:Q4_K_M",
+    "id": "desktop2.nemochonk-nano-95b-a7b:UD-Q4_K_XL",
+    "name": "desktop2.nemochonk-nano-95b-a7b:UD-Q4_K_XL",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
-    "vision": false,
+    "vision": true,
     "maxInputTokens": 49152,
     "maxOutputTokens": 16384
   },
   {
-    "id": "desktop2.nemochonk-nano-95b-a7b:UD-Q8_K_XL",
-    "name": "desktop2.nemochonk-nano-95b-a7b:UD-Q8_K_XL",
+    "id": "desktop2.nemochonk-q4",
+    "name": "desktop2.nemochonk-q4",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
-    "vision": false,
+    "vision": true,
     "maxInputTokens": 49152,
     "maxOutputTokens": 16384
   },
   {
-    "id": "desktop2.nemochonk-q8",
-    "name": "desktop2.nemochonk-q8",
+    "id": "desktop2.nemochonk-ud-q4",
+    "name": "desktop2.nemochonk-ud-q4",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
-    "vision": false,
-    "maxInputTokens": 49152,
-    "maxOutputTokens": 16384
-  },
-  {
-    "id": "desktop2.nemochonk-ud-q8",
-    "name": "desktop2.nemochonk-ud-q8",
-    "url": "https://server.tailc63ae8.ts.net:4444/v1",
-    "toolCalling": true,
-    "vision": false,
+    "vision": true,
     "maxInputTokens": 49152,
     "maxOutputTokens": 16384
   },
