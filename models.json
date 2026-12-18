@@ -213,6 +213,33 @@
     "vision": false
   },
   {
+    "id": "desktop.nemochonk",
+    "name": "desktop.nemochonk",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.nemochonk-nano",
+    "name": "desktop.nemochonk-nano",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.nemochonk-nano-95b-a7b:Q4_K_M",
+    "name": "desktop.nemochonk-nano-95b-a7b:Q4_K_M",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop.pii-systemone-v2",
     "name": "desktop.pii-systemone-v2",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
