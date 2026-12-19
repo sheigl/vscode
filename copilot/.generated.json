@@ -1,12 +1,18 @@
 {
   "agents": [
     "implement-deepseek.agent.md",
+    "implement-muse.agent.md",
+    "implement-nemochonk.agent.md",
     "implement-qwen.agent.md",
+    "implement-qwen38.agent.md",
     "implement-qwen4.agent.md",
     "implement-session.agent.md",
     "orchestrator.agent.md",
     "quality-deepseek.agent.md",
+    "quality-muse.agent.md",
+    "quality-nemochonk.agent.md",
     "quality-qwen.agent.md",
+    "quality-qwen38.agent.md",
     "quality-qwen4.agent.md",
     "quality-session.agent.md",
     "vision.agent.md"
