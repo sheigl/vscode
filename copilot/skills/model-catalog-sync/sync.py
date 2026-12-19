@@ -10,8 +10,9 @@ The chain, in order:
   1. llama-swap configs on ai.home / desktop2.home / server.home  (source of truth)
   2. POST /api/v1/providers/{id}/models/preview then /models/sync on the gateway;
      then PUT /api/v1/models/{id} to fold each llama-swap entry's aliases onto
-     its deployment's `aliases` list (llama-swap configs keep includeAliasesInList
-     off, so the provider sync sees canonical entries only)
+     its deployment's `aliases` list and to default `maxConcurrent` to 1 when a
+     deployment has none (llama-swap configs keep includeAliasesInList off, so
+     the provider sync sees canonical entries only)
   3. gen_litellm_models.py            -> ~/.config/opencode/opencode.jsonc, commit+push
   4. gen_vscode_models.py generate    -> ~/.config/Code/User/models.json, commit+push
      gen_vscode_models.py apply       -> machine-local chatLanguageModels.json
@@ -209,30 +210,41 @@ def remap_groups(remap: dict[str, str], revision: int | None) -> int | None:
     return revision
 
 
+DEFAULT_MAX_CONCURRENT = 1
+
+
 def reconcile_model_aliases(
     p: dict, aliases: dict[str, list[str]], revision: int | None
 ) -> tuple[int | None, int]:
-    """Put declared aliases on the canonical deployments (gateway model.aliases)."""
+    """Reconcile deployment fields the provider sync does not manage.
+
+    - Write the llama-swap aliases onto the canonical deployment (`aliases`).
+    - Default `maxConcurrent` to DEFAULT_MAX_CONCURRENT when the deployment has
+      none (missing or 0 = unlimited); explicit positive values are preserved.
+    """
     prefix = str(p.get("modelPrefix") or "")
     deployments = [m for m in router_models() if m.get("providerId") == p["id"]]
-    by_upstream: dict[str, list[dict]] = {}
-    for model in deployments:
-        by_upstream.setdefault(str(model.get("upstreamModel")), []).append(model)
     updated = 0
-    for uid, want in sorted(aliases.items()):
-        candidates = by_upstream.get(uid) or []
-        if not candidates:
-            continue
-        model = next((m for m in candidates if m.get("alias") == f"{prefix}{uid}"), candidates[0])
-        current = [str(a) for a in (model.get("aliases") or [])]
-        if current == want:
-            continue
+    for model in deployments:
+        changes: list[str] = []
         payload = {k: v for k, v in model.items() if k not in ("id", "createdAt", "updatedAt")}
-        payload["aliases"] = want
+        upstream = str(model.get("upstreamModel"))
+        if upstream in aliases:
+            want = aliases[upstream]
+            current = [str(a) for a in (model.get("aliases") or [])]
+            if current != want:
+                payload["aliases"] = want
+                changes.append(f"aliases = {', '.join(want) if want else '(none)'}")
+        concurrency = model.get("maxConcurrent")
+        if concurrency is None or int(concurrency or 0) <= 0:
+            payload["maxConcurrent"] = DEFAULT_MAX_CONCURRENT
+            changes.append(f"maxConcurrent = {DEFAULT_MAX_CONCURRENT}")
+        if not changes:
+            continue
         response = router_put(f"/api/v1/models/{model['id']}", payload)
         revision = sync_revision(response, revision)
         updated += 1
-        print(f"       ~ {model.get('alias')}: aliases = {', '.join(want) if want else '(none)'}")
+        print(f"       ~ {model.get('alias')}: {'; '.join(changes)}")
     return revision, updated
 
 
@@ -523,11 +535,17 @@ def print_router_drift() -> None:
             current = [str(a) for a in (model.get("aliases") or [])]
             if current != want:
                 alias_gaps.append((str(model.get("alias")), want, current))
+        concurrency_gaps = [
+            str(m.get("alias")) for m in here
+            if m.get("maxConcurrent") is None or int(m.get("maxConcurrent") or 0) <= 0
+        ]
         drift_parts = []
         if missing or stale:
             drift_parts.append(f"+{len(missing)} -{len(stale)}")
         if alias_gaps:
             drift_parts.append(f"aliases {len(alias_gaps)}")
+        if concurrency_gaps:
+            drift_parts.append(f"maxConcurrent {len(concurrency_gaps)}")
         drift = " ".join(drift_parts) if drift_parts else "ok"
         print(f"  {prefix}: {len(served)} served, {len(served & have)} in the router   {drift}")
         for i in missing:
@@ -539,11 +557,14 @@ def print_router_drift() -> None:
                   + (f" ({', '.join(want)})" if want else ""))
         if len(alias_gaps) > 6:
             print(f"    ~ ... {len(alias_gaps) - 6} more alias list(s) out of date")
+        if concurrency_gaps:
+            print(f"    ~ {len(concurrency_gaps)} deployment(s) without maxConcurrent"
+                  f" (default {DEFAULT_MAX_CONCURRENT}; e.g. {concurrency_gaps[0]})")
         if separate_alias_items:
             clean = False
             print(f"    ! upstream lists {len(separate_alias_items)} alias entry/entries separately"
                   f" (includeAliasesInList: true); gateway sync expects canonical entries only")
-        if missing or stale or alias_gaps:
+        if missing or stale or alias_gaps or concurrency_gaps:
             clean = False
         gaps = [m.get("alias") for m in here
                 if not (m.get("contextLength") and m.get("maxOutputTokens"))]
@@ -663,10 +684,10 @@ def sync_router() -> None:
             print(f"       ! {it.get('alias')}: {it.get('reason')}")
         for w in plan.get("warnings") or []:
             print(f"       warning: {w}")
-        revision, n_aliases = reconcile_model_aliases(
+        revision, n_models = reconcile_model_aliases(
             p, alias_maps.get(p["id"], {}), revision)
-        if n_aliases:
-            print(f"     aliases: {n_aliases} deployment(s) updated")
+        if n_models:
+            print(f"     deployments: {n_models} updated (aliases / maxConcurrent)")
 
 
 def make_preview(cmd: list[str], cwd: Path, target: Path, label: str) -> bool:

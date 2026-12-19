@@ -66,6 +66,12 @@ prunes it. If a model adds/renames an alias, edit llama-swap as usual and run
 `sync.py`; if `--dry-run` shows `! upstream lists N alias entry/entries
 separately`, `includeAliasesInList` is still on somewhere.
 
+**Concurrency:** the same `reconcile_model_aliases()` pass defaults every
+llama-swap provider deployment's `maxConcurrent` to 1 when it has none
+(missing or 0); an explicit positive value (e.g. 2+) is preserved. `--dry-run`
+reports deployments missing it as `maxConcurrent N`, and OpenCode Go provider
+models are left alone.
+
 ## Run it
 
 ```sh
