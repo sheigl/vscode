@@ -1265,6 +1265,33 @@
     "vision": false
   },
   {
+    "id": "desktop3.gemma-4-26b-a4b",
+    "name": "desktop3.gemma-4-26b-a4b",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop3.gemma-4-26b-a4b:Q4_K_XL",
+    "name": "desktop3.gemma-4-26b-a4b:Q4_K_XL",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop3.gemma-4:26b",
+    "name": "desktop3.gemma-4:26b",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop3.lfm-vl",
     "name": "desktop3.lfm-vl",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
