@@ -75,11 +75,11 @@ def router_get(path: str, timeout: int = 60):
     return http_json(os.environ["LITELLM_SERVER"].rstrip("/") + path, timeout)
 
 
-def router_post(path: str, payload: dict, timeout: int = 900):
+def router_mutate(method: str, path: str, payload: dict, timeout: int = 900):
     """A management call that changes the gateway; a 409 is a conflict, not a retry."""
     url = os.environ["LITELLM_SERVER"].rstrip("/") + path
     req = urllib.request.Request(
-        url, data=json.dumps(payload).encode("utf-8"), method="POST",
+        url, data=json.dumps(payload).encode("utf-8"), method=method,
         headers={"Authorization": f"Bearer {os.environ['LITELLM_API_KEY']}",
                  "Content-Type": "application/json"})
     try:
@@ -87,7 +87,15 @@ def router_post(path: str, payload: dict, timeout: int = 900):
             return json.loads(r.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", "replace")
-        fail(f"POST {path} -> HTTP {exc.code}: {body[:600]}")
+        fail(f"{method} {path} -> HTTP {exc.code}: {body[:600]}")
+
+
+def router_post(path: str, payload: dict, timeout: int = 900):
+    return router_mutate("POST", path, payload, timeout)
+
+
+def router_put(path: str, payload: dict, timeout: int = 60):
+    return router_mutate("PUT", path, payload, timeout)
 
 
 def router_providers() -> tuple[list[dict], int | None]:
@@ -102,9 +110,127 @@ def router_models() -> list[dict]:
     return payload.get("items", []) if isinstance(payload, dict) else payload
 
 
+def router_groups() -> list[dict]:
+    payload = router_get("/api/v1/groups")
+    return payload.get("items", []) if isinstance(payload, dict) else payload
+
+
 def is_llamaswap_provider(p: dict) -> bool:
     """A provider that fronts a llama-swap: a public prefix and a /v1 base URL."""
     return bool(p.get("modelPrefix")) and "/v1" in str(p.get("baseUrl") or "")
+
+
+def served_inventory(p: dict) -> list[dict]:
+    """The models upstream llama-swap lists for this provider."""
+    base = str(p["baseUrl"]).rsplit("/v1", 1)[0]
+    return http_json(base + "/v1/models", 30, auth=False).get("data", [])
+
+
+def upstream_aliases(p: dict, served: list[dict]) -> dict[str, list[str]]:
+    """Canonical upstream id -> full public alias names declared by llama-swap.
+
+    llama-swap's /v1/models reports each entry's aliases under
+    meta.llamaswap.aliases (still present with includeAliasesInList off, which
+    is what keeps alias entries out of the gateway's provider sync).
+    """
+    prefix = str(p.get("modelPrefix") or "")
+    out: dict[str, list[str]] = {}
+    for item in served:
+        if not isinstance(item, dict) or not item.get("id"):
+            continue
+        mid = str(item["id"])
+        meta = item.get("meta") if isinstance(item.get("meta"), dict) else {}
+        ls_meta = meta.get("llamaswap") if isinstance(meta.get("llamaswap"), dict) else {}
+        if str(ls_meta.get("type") or "").lower() == "alias":
+            continue
+        raw = ls_meta.get("aliases") or item.get("aliases") or []
+        public: list[str] = []
+        for alias in raw:
+            name = f"{prefix}{alias}"
+            if name not in public:
+                public.append(name)
+        out[mid] = public
+    return out
+
+
+def remap_groups(remap: dict[str, str], revision: int | None) -> int | None:
+    """Point group members at the canonical deployment before alias deployments are pruned."""
+    if not remap:
+        return revision
+    for group in router_groups():
+        changed = False
+        members: list[dict] = []
+        seen: dict[str, dict] = {}
+        for member in group.get("members") or []:
+            if not isinstance(member, dict):
+                continue
+            old = str(member.get("deploymentId") or "")
+            new = remap.get(old, old)
+            if new != old:
+                changed = True
+            if new in seen:
+                changed = True
+                keep = seen[new]
+                keep["enabled"] = bool(keep.get("enabled")) or bool(member.get("enabled"))
+                keep["priority"] = min(int(keep.get("priority", 0)), int(member.get("priority", 0)))
+                continue
+            moved = dict(member)
+            moved["deploymentId"] = new
+            seen[new] = moved
+            members.append(moved)
+        payload = {k: v for k, v in group.items() if k not in ("id", "createdAt", "updatedAt")}
+        ai_router = payload.get("aiRouter")
+        if isinstance(ai_router, dict):
+            ai_router = dict(ai_router)
+            if ai_router.get("fallbackDeploymentId") in remap:
+                ai_router["fallbackDeploymentId"] = remap[ai_router["fallbackDeploymentId"]]
+                changed = True
+            if isinstance(ai_router.get("routes"), list):
+                routes = []
+                for route in ai_router["routes"]:
+                    route = dict(route) if isinstance(route, dict) else route
+                    if isinstance(route, dict) and route.get("deploymentId") in remap:
+                        route["deploymentId"] = remap[route["deploymentId"]]
+                        changed = True
+                    routes.append(route)
+                ai_router["routes"] = routes
+            payload["aiRouter"] = ai_router
+        if not changed:
+            continue
+        payload["members"] = members
+        response = router_put(f"/api/v1/groups/{group['id']}", payload)
+        revision = sync_revision(response, revision)
+        moved = sum(1 for m in group.get("members") or []
+                    if isinstance(m, dict) and str(m.get("deploymentId")) in remap)
+        print(f"    group {group.get('alias')}: remapped {moved} alias member(s) to canonical deployments")
+    return revision
+
+
+def reconcile_model_aliases(
+    p: dict, aliases: dict[str, list[str]], revision: int | None
+) -> tuple[int | None, int]:
+    """Put declared aliases on the canonical deployments (gateway model.aliases)."""
+    prefix = str(p.get("modelPrefix") or "")
+    deployments = [m for m in router_models() if m.get("providerId") == p["id"]]
+    by_upstream: dict[str, list[dict]] = {}
+    for model in deployments:
+        by_upstream.setdefault(str(model.get("upstreamModel")), []).append(model)
+    updated = 0
+    for uid, want in sorted(aliases.items()):
+        candidates = by_upstream.get(uid) or []
+        if not candidates:
+            continue
+        model = next((m for m in candidates if m.get("alias") == f"{prefix}{uid}"), candidates[0])
+        current = [str(a) for a in (model.get("aliases") or [])]
+        if current == want:
+            continue
+        payload = {k: v for k, v in model.items() if k not in ("id", "createdAt", "updatedAt")}
+        payload["aliases"] = want
+        response = router_put(f"/api/v1/models/{model['id']}", payload)
+        revision = sync_revision(response, revision)
+        updated += 1
+        print(f"       ~ {model.get('alias')}: aliases = {', '.join(want) if want else '(none)'}")
+    return revision, updated
 
 
 def run(cmd: list[str], cwd: Path | None = None, quiet: bool = False) -> str:
@@ -351,7 +477,7 @@ def print_remote(remote: list[str], failures: list[str] | None) -> None:
 
 
 def print_router_drift() -> None:
-    """Router vs llama-swap: the ids it serves, and the metadata the catalog needs."""
+    """Router vs llama-swap: canonical ids, their aliases, and metadata the catalog needs."""
     print("\nRouter vs llama-swap (source of truth)")
     try:
         providers, _ = router_providers()
@@ -364,24 +490,57 @@ def print_router_drift() -> None:
         if not is_llamaswap_provider(p):
             continue
         prefix = p["modelPrefix"]
-        base = str(p["baseUrl"]).rsplit("/v1", 1)[0]
         try:
-            served = {m["id"] for m in http_json(base + "/v1/models", 30, auth=False).get("data", [])}
+            served_items = served_inventory(p)
         except Exception as exc:
             print(f"  {prefix}: unreachable ({str(exc)[:100]})")
             clean = False
             continue
+        alias_map = upstream_aliases(p, served_items)
+        served = set(alias_map)
+        separate_alias_items = [
+            str(it.get("id")) for it in served_items
+            if isinstance(it, dict)
+            and str(((it.get("meta") or {}).get("llamaswap") or {}).get("type") or "").lower() == "alias"
+        ]
         here = [m for m in models if m.get("providerId") == p["id"]]
         have = {str(m.get("upstreamModel")) for m in here}
         missing = sorted(served - have)
         stale = sorted(have - served)
-        drift = f"+{len(missing)} -{len(stale)}" if (missing or stale) else "ok"
+        by_upstream: dict[str, list[dict]] = {}
+        for model in here:
+            by_upstream.setdefault(str(model.get("upstreamModel")), []).append(model)
+        alias_gaps: list[tuple[str, list[str], list[str]]] = []
+        for uid in sorted(served):
+            want = alias_map.get(uid) or []
+            candidates = by_upstream.get(uid) or []
+            if not candidates:
+                continue
+            model = next((m for m in candidates if m.get("alias") == f"{prefix}{uid}"), candidates[0])
+            current = [str(a) for a in (model.get("aliases") or [])]
+            if current != want:
+                alias_gaps.append((str(model.get("alias")), want, current))
+        drift_parts = []
+        if missing or stale:
+            drift_parts.append(f"+{len(missing)} -{len(stale)}")
+        if alias_gaps:
+            drift_parts.append(f"aliases {len(alias_gaps)}")
+        drift = " ".join(drift_parts) if drift_parts else "ok"
         print(f"  {prefix}: {len(served)} served, {len(served & have)} in the router   {drift}")
         for i in missing:
             print(f"    + {prefix}{i}")
         for i in stale:
             print(f"    - {prefix}{i}")
-        if missing or stale:
+        for name, want, current in alias_gaps[:6]:
+            print(f"    ~ {name}: {len(current)} alias(es), expected {len(want)}"
+                  + (f" ({', '.join(want)})" if want else ""))
+        if len(alias_gaps) > 6:
+            print(f"    ~ ... {len(alias_gaps) - 6} more alias list(s) out of date")
+        if separate_alias_items:
+            clean = False
+            print(f"    ! upstream lists {len(separate_alias_items)} alias entry/entries separately"
+                  f" (includeAliasesInList: true); gateway sync expects canonical entries only")
+        if missing or stale or alias_gaps:
             clean = False
         gaps = [m.get("alias") for m in here
                 if not (m.get("contextLength") and m.get("maxOutputTokens"))]
@@ -389,7 +548,7 @@ def print_router_drift() -> None:
             print(f"    ~ {len(gaps)} alias(es) still without context and/or max output"
                   f" (e.g. {gaps[0]}); a sync that reports them fixes that")
     if clean:
-        print("  ok: every llama-swap id is in the router")
+        print("  ok: every llama-swap id and alias is in the router")
 
 
 def plan_lists(plan: dict) -> tuple[list, list, list, list, list]:
@@ -415,12 +574,17 @@ def sync_revision(applied, previous):
 
 
 def sync_router() -> None:
-    """Each machine provider: preview, then apply.
+    """Each machine provider: preview, apply, then fold upstream aliases onto deployments.
 
     Apply re-discovers rather than replaying the preview, so its plan is the
     authoritative one. Prune is unconditional, so a provider whose inventory
     came back empty would delete its models; the router refuses a zero-model
     discovery as an error, which is why a failure here stops the run.
+
+    llama-swap configs set includeAliasesInList: false, so the gateway sees one
+    canonical model per entry; the entry's aliases arrive in meta.llamaswap and
+    are written to the deployment's `aliases` list. Any old separate alias
+    deployment is remapped in groups and removed by the provider sync first.
     """
     providers, revision = router_providers()
     if revision is None:
@@ -428,13 +592,45 @@ def sync_router() -> None:
     targets = [p for p in providers if is_llamaswap_provider(p)]
     if not targets:
         fail("no llama-swap providers on the router")
+    inventories: dict[str, tuple[list[dict] | None, str]] = {}
+    for p in targets:
+        try:
+            served = served_inventory(p)
+        except Exception as exc:
+            inventories[p["id"]] = (None, str(exc))
+        else:
+            inventories[p["id"]] = (served, "" if served else "empty inventory")
+    alias_maps: dict[str, dict[str, list[str]]] = {}
+    for p in targets:
+        served, error = inventories[p["id"]]
+        if served and not error:
+            alias_maps[p["id"]] = upstream_aliases(p, served)
+    remap: dict[str, str] = {}
+    if alias_maps:
+        models = router_models()
+        by_alias = {str(m.get("alias")): m for m in models}
+        for p in targets:
+            wanted = alias_maps.get(p["id"])
+            if not wanted:
+                continue
+            prefix = str(p["modelPrefix"])
+            for uid, public_aliases in wanted.items():
+                canonical = by_alias.get(f"{prefix}{uid}")
+                if not canonical or canonical.get("providerId") != p["id"]:
+                    continue
+                for public in public_aliases:
+                    alias_model = by_alias.get(public)
+                    if (alias_model and alias_model.get("providerId") == p["id"]
+                            and alias_model.get("id") != canonical.get("id")):
+                        remap[alias_model["id"]] = canonical["id"]
+    if remap:
+        print(f"  folding {len(remap)} separate alias deployment(s) into model aliases ...")
+        revision = remap_groups(remap, revision)
     for p in targets:
         print(f"\n  {p['modelPrefix']:<10} {p.get('name')}")
-        base = str(p["baseUrl"]).rsplit("/v1", 1)[0]
-        try:
-            served = http_json(base + "/v1/models", 30, auth=False).get("data", [])
-        except Exception as exc:
-            print(f"     skipped: unreachable ({str(exc)[:90]})")
+        served, error = inventories[p["id"]]
+        if served is None:
+            print(f"     skipped: unreachable ({error[:90]})")
             continue
         if not served:
             print("     skipped: the inventory came back empty; a sync would prune every model")
@@ -464,6 +660,10 @@ def sync_router() -> None:
             print(f"       ! {it.get('alias')}: {it.get('reason')}")
         for w in plan.get("warnings") or []:
             print(f"       warning: {w}")
+        revision, n_aliases = reconcile_model_aliases(
+            p, alias_maps.get(p["id"], {}), revision)
+        if n_aliases:
+            print(f"     aliases: {n_aliases} deployment(s) updated")
 
 
 def make_preview(cmd: list[str], cwd: Path, target: Path, label: str) -> bool:
