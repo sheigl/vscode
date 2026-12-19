@@ -9,6 +9,15 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "buddy",
+    "name": "buddy",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "cellar",
     "name": "cellar",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -1315,7 +1324,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 188416,
+    "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
   {
