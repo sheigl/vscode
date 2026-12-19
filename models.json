@@ -1306,7 +1306,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 245760,
+    "maxInputTokens": 188416,
     "maxOutputTokens": 16384
   },
   {
@@ -1506,12 +1506,21 @@
     "vision": false
   },
   {
+    "id": "nemochonk-nano",
+    "name": "nemochonk-nano",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "oracle",
     "name": "oracle",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 245760,
+    "maxInputTokens": 188416,
     "maxOutputTokens": 16384
   },
   {
