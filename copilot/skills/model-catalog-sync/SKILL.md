@@ -15,7 +15,7 @@ is generated. Manual edits to the generated files are lost on the next run.
 | # | Where | What | Produces |
 |---|---|---|---|
 | 1 | ai.home, desktop2.home, server.home | `~/.config/llama-swap/config.yaml` | the served models (entry name + aliases) |
-| 2 | **the gateway** (`$LITELLM_SERVER`, llm_router) | `POST /api/v1/providers/{id}/models/preview` then `…/models/sync`, one provider per machine | the served model list: one deployment per upstream model, metadata discovered from llama-swap, prune on a build that has it (see *When the gateway image lags*) |
+| 2 | **the gateway** (`$LITELLM_SERVER`, llm_router) | `POST /api/v1/providers/{id}/models/preview` then `…/models/sync`, one provider per machine, then `PUT /api/v1/models/{id}` to fold each entry's aliases into its deployment's `aliases` | the served model list: one deployment per canonical upstream model, with llama-swap's aliases on the deployment (`aliases` array) instead of one deployment per alias; metadata discovered from llama-swap, prune on a build that has it (see *When the gateway image lags*) |
 | 3 | **ai.home** | `~/.config/opencode/scripts/gen_litellm_models.py` | `~/.config/opencode/opencode.jsonc`, commit + push |
 | 4 | **ai.home** | `~/.config/Code/User/gen_vscode_models.py` then `… apply` | `models.json` (tracked, commit + push) and `chatLanguageModels.json` (machine-local) |
 | 5 | **ai.home** | `~/.config/Code/User/gen_copilot.py` then `… apply` | `copilot/` in the VS Code repo (agents, skills, `mcp-config.json`; tracked, commit + push) and the same tree in `~/.copilot` |
@@ -51,6 +51,20 @@ gateway's own fields as the fallback: `context_length`, `max_output_tokens`,
 `supported_parameters`. The gateway maps an alias to its machine through
 `owned_by`, so a provider whose name is the machine's tailnet host is what makes
 that lookup work.
+
+**Aliases:** every llama-swap config sets `includeAliasesInList: false`, so a
+provider's upstream `/v1/models` lists only the canonical entries, with each
+entry's aliases in `meta.llamaswap.aliases`. (Llama-swap's provider sync treats
+alias entries as separate upstream models and returns `sync_conflicts` if a
+canonical deployment already owns that alias, so leave this setting off.)
+`sync.py` writes those aliases onto the canonical deployment's `aliases` list
+via `PUT /api/v1/models/{id}`; the gateway then exposes each alias as its own
+public model id (same fields, `owned_by` the machine) in `/v1/models`, so both
+generators still produce entries for every alias name. Any old alias deployment
+is remapped in groups to its canonical deployment before the provider sync
+prunes it. If a model adds/renames an alias, edit llama-swap as usual and run
+`sync.py`; if `--dry-run` shows `! upstream lists N alias entry/entries
+separately`, `includeAliasesInList` is still on somewhere.
 
 ## Run it
 
@@ -129,9 +143,9 @@ An entry is not removed by deleting it alone:
 llama-swap runs `--watch-config`: the change is live in seconds and the models
 list updates without a restart. A resident model (`ttl: 0`) keeps running.
 
-Every alias also becomes its own served id (`includeAliasesInList`), so an
-override usually has to be written for the canonical id *and* for the aliases
-that clients still use.
+Every alias is also a public model id (the gateway lists each deployment's
+`aliases` as models in `/v1/models`), so an override usually has to be written
+for the canonical id *and* for the aliases that clients still use.
 
 ## Overrides (`scripts/config.json`)
 
@@ -164,11 +178,16 @@ in the generator output and prune or re-key those entries.
 | Overrides reported as matching no model | the model was parked or renamed | prune them, or re-key |
 | `--dry-run` lists `+ desktop.id` / `+ server.id` | the model is live in llama-swap but the gateway has not been synced | run `sync.py` |
 | `--dry-run` lists `- desktop.id` | a deployment's upstream model is gone (a rename left it behind) | run `sync.py`: prune removes it, and group/key scopes cascade |
+| `sync_conflicts: alias desktop.foo is already used` | llama-swap still has `includeAliasesInList: true`, so provider sync tries to recreate alias deployments while the canonical deployment already owns the alias | set `includeAliasesInList: false` in that machine's llama-swap config, then `sync.py` |
+| `--dry-run` reports `N alias(es) still without ...` / `deployment alias list(s) out of date` | the entry was renamed, or a manual alias edit drifted from llama-swap | run `sync.py`; aliases are rewritten from `meta.llamaswap.aliases` |
+| A group lost members or shows old alias deployments | old separate alias deployment IDs were pruned before groups were remapped | `sync.py` remaps group members/AI routes to canonical deployments before the sync; re-add only custom ordering if needed |
 
 ## Verify before saying it is done
 
-- `sync.py --dry-run` says `ok: every llama-swap id is in the router` and
-  `(no change)` for OpenCode and VS Code
+- `sync.py --dry-run` says `ok: every llama-swap id and alias is in the router`
+  and `(no change)` for OpenCode and VS Code; the gateway has one deployment per
+  canonical model, with each entry's aliases listed under that deployment's
+  `aliases` (no separate alias deployments)
 - `limit sanity` says ok, and the models you touched print plausible context/input/output
 - the model is reachable end to end: `curl $LITELLM_SERVER/v1/models` contains
   the `desktop.*` / `desktop2.*` / `server.*` id, a one-line completion through

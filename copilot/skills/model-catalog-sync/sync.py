@@ -8,7 +8,10 @@
 The chain, in order:
 
   1. llama-swap configs on ai.home / desktop2.home / server.home  (source of truth)
-  2. POST /api/v1/providers/{id}/models/preview then /models/sync on the gateway
+  2. POST /api/v1/providers/{id}/models/preview then /models/sync on the gateway;
+     then PUT /api/v1/models/{id} to fold each llama-swap entry's aliases onto
+     its deployment's `aliases` list (llama-swap configs keep includeAliasesInList
+     off, so the provider sync sees canonical entries only)
   3. gen_litellm_models.py            -> ~/.config/opencode/opencode.jsonc, commit+push
   4. gen_vscode_models.py generate    -> ~/.config/Code/User/models.json, commit+push
      gen_vscode_models.py apply       -> machine-local chatLanguageModels.json
