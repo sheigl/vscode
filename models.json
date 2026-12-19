@@ -715,6 +715,51 @@
     "vision": false
   },
   {
+    "id": "desktop2.muse",
+    "name": "desktop2.muse",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 188416,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.muse-glimmer",
+    "name": "desktop2.muse-glimmer",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 188416,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.muse-glimmer-1.5",
+    "name": "desktop2.muse-glimmer-1.5",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 188416,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.muse-glimmer-1.5-30b",
+    "name": "desktop2.muse-glimmer-1.5-30b",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 188416,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.muse-glimmer-1.5-30b:q8_0",
+    "name": "desktop2.muse-glimmer-1.5-30b:q8_0",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 188416,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop2.nemochonk",
     "name": "desktop2.nemochonk",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -1110,6 +1155,51 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": false
+  },
+  {
+    "id": "desktop3.lfm-vl",
+    "name": "desktop3.lfm-vl",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop3.lfm2.5-vl",
+    "name": "desktop3.lfm2.5-vl",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop3.lfm2.5-vl-3b",
+    "name": "desktop3.lfm2.5-vl-3b",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop3.qwen2.5:0.5b",
+    "name": "desktop3.qwen2.5:0.5b",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop3.qwen2.5:0.5b-instruct",
+    "name": "desktop3.qwen2.5:0.5b-instruct",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
   },
   {
     "id": "fritz",
