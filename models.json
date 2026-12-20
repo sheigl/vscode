@@ -1270,8 +1270,8 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 16384,
-    "maxOutputTokens": 16384
+    "maxInputTokens": 24576,
+    "maxOutputTokens": 8192
   },
   {
     "id": "desktop3.gemma-4-12b:Q4_K_XL",
@@ -1279,8 +1279,8 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 16384,
-    "maxOutputTokens": 16384
+    "maxInputTokens": 24576,
+    "maxOutputTokens": 8192
   },
   {
     "id": "desktop3.gemma-4-26b-a4b",
@@ -1306,8 +1306,8 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 16384,
-    "maxOutputTokens": 16384
+    "maxInputTokens": 24576,
+    "maxOutputTokens": 8192
   },
   {
     "id": "desktop3.gemma-4:26b",
