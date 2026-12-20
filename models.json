@@ -14,7 +14,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 245760,
+    "maxInputTokens": 16384,
     "maxOutputTokens": 16384
   },
   {
@@ -828,7 +828,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 188416,
+    "maxInputTokens": 393216,
     "maxOutputTokens": 16384
   },
   {
@@ -837,7 +837,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 188416,
+    "maxInputTokens": 393216,
     "maxOutputTokens": 16384
   },
   {
@@ -846,7 +846,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 188416,
+    "maxInputTokens": 393216,
     "maxOutputTokens": 16384
   },
   {
@@ -855,7 +855,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 188416,
+    "maxInputTokens": 393216,
     "maxOutputTokens": 16384
   },
   {
@@ -864,7 +864,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 188416,
+    "maxInputTokens": 393216,
     "maxOutputTokens": 16384
   },
   {
@@ -1301,6 +1301,24 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop3.gemma-4-e4b",
+    "name": "desktop3.gemma-4-e4b",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop3.gemma-4-e4b:Q4_K_XL",
+    "name": "desktop3.gemma-4-e4b:Q4_K_XL",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop3.gemma-4:12b",
     "name": "desktop3.gemma-4:12b",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -1312,6 +1330,15 @@
   {
     "id": "desktop3.gemma-4:26b",
     "name": "desktop3.gemma-4:26b",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop3.gemma-4:E4B",
+    "name": "desktop3.gemma-4:E4B",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
@@ -1639,6 +1666,15 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": false
+  },
+  {
+    "id": "kids_ai",
+    "name": "kids_ai",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
   },
   {
     "id": "nemochonk-nano",
