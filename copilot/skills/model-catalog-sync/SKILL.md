@@ -44,11 +44,14 @@ and `skill(...)` calls rewritten), `skills/` from both `~/.config/opencode` and
 
 Both generators read `~/.config/opencode/scripts/config.json` for the per-model
 `overrides` (context / output / vision) and `defaults`. Capabilities otherwise
-come from each machine's llama-swap config (context from `--max-context`,
-vision from a `--mmproj`, reasoning/effort from the chat template), with the
-gateway's own fields as the fallback: `context_length`, `max_output_tokens`,
-`traits` (vision / tools / reasoning), `input_modalities` and
-`supported_parameters`. The gateway maps an alias to its machine through
+come from each machine's llama-swap config: context from `-c`/`--ctx-size`/
+`--max-model-len`/`--max-context`/`--ctx`, divided by the `--parallel`/`-np`
+slot count because llama.cpp splits total context across slots; vision from a
+`--mmproj`; reasoning/effort from the chat template. When the reserved output
+would fill or exceed a small context window, both generators cap it at half the
+window so the input side always has room. The gateway's own fields are the
+fallback: `context_length`, `max_output_tokens`, `traits` (vision / tools /
+reasoning), `input_modalities` and `supported_parameters`. The gateway maps an alias to its machine through
 `owned_by`, so a provider whose name is the machine's tailnet host is what makes
 that lookup work.
 
