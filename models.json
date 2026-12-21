@@ -14,7 +14,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 16384,
+    "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
   {
@@ -330,6 +330,24 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop.nemochonk-b65",
+    "name": "desktop.nemochonk-b65",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.nemochonk-b70",
+    "name": "desktop.nemochonk-b70",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop.nemochonk-nano",
     "name": "desktop.nemochonk-nano",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -341,6 +359,24 @@
   {
     "id": "desktop.nemochonk-nano-95b-a7b:UD-Q8_K_XL",
     "name": "desktop.nemochonk-nano-95b-a7b:UD-Q8_K_XL",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.nemochonk-nano-95b-a7b:UD-Q8_K_XL-b65",
+    "name": "desktop.nemochonk-nano-95b-a7b:UD-Q8_K_XL-b65",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.nemochonk-nano-95b-a7b:UD-Q8_K_XL-b70",
+    "name": "desktop.nemochonk-nano-95b-a7b:UD-Q8_K_XL-b70",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
@@ -895,12 +931,30 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop2.nemochonk-nano-95b-a7b:UD-Q8_K_XL",
+    "name": "desktop2.nemochonk-nano-95b-a7b:UD-Q8_K_XL",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 49152,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop2.nemochonk-q4",
     "name": "desktop2.nemochonk-q4",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": false,
     "maxInputTokens": 114688,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.nemochonk-q8",
+    "name": "desktop2.nemochonk-q8",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 49152,
     "maxOutputTokens": 16384
   },
   {
@@ -1306,7 +1360,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 16384,
+    "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
   {
@@ -1315,7 +1369,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 16384,
+    "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
   {
@@ -1342,7 +1396,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 16384,
+    "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
   {
@@ -1673,7 +1727,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 16384,
+    "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
   {
@@ -1798,8 +1852,6 @@
     "name": "vision",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
-    "vision": true,
-    "maxInputTokens": 188416,
-    "maxOutputTokens": 16384
+    "vision": true
   }
 ]
