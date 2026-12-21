@@ -116,9 +116,13 @@ def build_model_entry(model_id: str, caps: dict, defaults: dict, url: str) -> di
         # litellm's model_info.max_output_tokens is sometimes really the context
         # window. Clamping that to the context leaves maxInputTokens at 1, which
         # makes Continue compact on the first turn. Mirror the OpenCode
-        # generator: fall back to defaults.max_output, then clamp.
+        # generator: fall back to half the window (capped by defaults.max_output)
+        # so small-context models keep input room too.
         if int(output) >= int(context):
-            output = int(defaults.get("max_output") or 8192)
+            output = min(
+                int(defaults.get("max_output") or 8192),
+                max(1, int(context) // 2),
+            )
         output = min(int(output), int(context))
         entry["maxInputTokens"] = max(int(context) - output, 1)
         entry["maxOutputTokens"] = output
