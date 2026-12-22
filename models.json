@@ -1781,7 +1781,16 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 188416,
+    "maxInputTokens": 49152,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "researcher_group",
+    "name": "researcher_group",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 49152,
     "maxOutputTokens": 16384
   },
   {
