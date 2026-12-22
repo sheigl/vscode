@@ -14,7 +14,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 114688,
+    "maxInputTokens": 49152,
     "maxOutputTokens": 16384
   },
   {
@@ -769,8 +769,8 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": false,
-    "maxInputTokens": 4096,
-    "maxOutputTokens": 4096
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
   },
   {
     "id": "desktop2.gemma4-pii-q5",
@@ -778,8 +778,8 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": false,
-    "maxInputTokens": 4096,
-    "maxOutputTokens": 4096
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
   },
   {
     "id": "desktop2.granite-4.1-3b",
@@ -981,8 +981,8 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": false,
-    "maxInputTokens": 4096,
-    "maxOutputTokens": 4096
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
   },
   {
     "id": "desktop2.pii-systemone-gemma4:e2b",
@@ -990,8 +990,8 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": false,
-    "maxInputTokens": 4096,
-    "maxOutputTokens": 4096
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
   },
   {
     "id": "desktop2.pii-systemone-gemma4:e2b-q8",
@@ -999,8 +999,8 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": false,
-    "maxInputTokens": 4096,
-    "maxOutputTokens": 4096
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
   },
   {
     "id": "desktop2.pii-systemone-q5",
@@ -1008,8 +1008,8 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": false,
-    "maxInputTokens": 4096,
-    "maxOutputTokens": 4096
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
   },
   {
     "id": "desktop2.pii-systemone-q8",
@@ -1017,8 +1017,8 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": false,
-    "maxInputTokens": 4096,
-    "maxOutputTokens": 4096
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
   },
   {
     "id": "desktop2.qwen3-omni",
@@ -1360,7 +1360,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 114688,
+    "maxInputTokens": 49152,
     "maxOutputTokens": 16384
   },
   {
@@ -1369,7 +1369,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 114688,
+    "maxInputTokens": 49152,
     "maxOutputTokens": 16384
   },
   {
@@ -1396,7 +1396,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 114688,
+    "maxInputTokens": 49152,
     "maxOutputTokens": 16384
   },
   {
@@ -1727,7 +1727,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 114688,
+    "maxInputTokens": 49152,
     "maxOutputTokens": 16384
   },
   {
