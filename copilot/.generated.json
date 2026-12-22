@@ -32,6 +32,7 @@
     "model-catalog-sync",
     "planning-and-task-breakdown",
     "playwright",
+    "router-streaming-timeout",
     "ste80-humanizer",
     "story-implementation",
     "sync-models",
