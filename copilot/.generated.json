@@ -15,6 +15,9 @@
     "quality-qwen38.agent.md",
     "quality-qwen4.agent.md",
     "quality-session.agent.md",
+    "ux-designer.agent.md",
+    "ux-implement.agent.md",
+    "ux-reviewer.agent.md",
     "vision.agent.md"
   ],
   "skills": [
@@ -31,7 +34,9 @@
     "playwright",
     "ste80-humanizer",
     "story-implementation",
-    "sync-models"
+    "sync-models",
+    "ux-craft",
+    "ux-visual-review"
   ],
   "mcp": true
 }
