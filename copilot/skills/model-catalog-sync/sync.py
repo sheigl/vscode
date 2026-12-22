@@ -18,7 +18,8 @@ The chain, in order:
      gen_vscode_models.py apply       -> machine-local chatLanguageModels.json
   5. gen_copilot.py generate          -> ~/.config/Code/User/copilot, commit+push
      gen_copilot.py apply             -> ~/.copilot agents/skills/mcp-config.json
-  6. every other machine: pull both repos, apply, and copy this skill's scripts
+  6. every other machine: pull the OpenCode / VS Code repos (and ~/.agents
+     where cloned), apply, and tar-overlay the skill trees
 
 Run this after editing any llama-swap config. It stops at the first failure, is
 safe to re-run (every step is idempotent) and prints what changed.
@@ -295,6 +296,7 @@ def remote_hosts() -> list[str]:
 
 
 PROBE = ('[ -d "$HOME/.config/opencode/.git" ] && echo opencode; '
+         '[ -d "$HOME/.agents/.git" ] && echo agentsrepo; '
          '[ -f "$HOME/.config/Code/User/models.json" ] && echo vscode; '
          '[ -d "$HOME/.copilot" ] && echo copilot; true')
 
@@ -363,19 +365,29 @@ def sync_remote(hosts: list[str], vscode: bool) -> list[str]:
         else:
             print("    OpenCode  no checkout, skipped")
 
-        # The skill trees are only partly in git: ~/.agents/skills is not a
-        # repo at all, and ~/.config/opencode/skills is partly gitignored, so
-        # copy both explicitly. The first also carries this sync skill.
-        for label, local, remote in (
-            ("Shared    ", AGENTS_SKILLS_DIR, "$HOME/.agents/skills"),
-            ("Skills    ", OPENCODE_DIR / "skills", "$HOME/.config/opencode/skills"),
-        ):
-            rc, out = push_dir(host, local, remote)
-            print(f"    {label}{'ok' if rc == 0 else 'FAILED'}")
-            if rc:
-                failures.append(f"{host}:{label.strip().lower()}")
-                for line in out.strip().splitlines()[-3:]:
-                    print(f"      {line}"[:200])
+        # Both skill trees are git-tracked on ai.home (~/.config/opencode in
+        # opencode-config, ~/.agents in agents-config). The OpenCode pull
+        # above already delivers the opencode skills, but keep the tar
+        # overlay so skills still update when a host's pull is blocked by
+        # local edits. Hosts with an agents-config checkout pull ~/.agents;
+        # the rest receive ~/.agents/skills by tar overlay (which also
+        # carries this sync skill and its scripts).
+        if "agentsrepo" in have:
+            rc, out = ssh_capture(host, PULL.replace("$DIR", "$HOME/.agents"))
+        else:
+            rc, out = push_dir(host, AGENTS_SKILLS_DIR, "$HOME/.agents/skills")
+        print(f"    Shared    {'ok' if rc == 0 else 'FAILED'}")
+        if rc:
+            failures.append(f"{host}:shared")
+            for line in out.strip().splitlines()[-3:]:
+                print(f"      {line}"[:200])
+
+        rc, out = push_dir(host, OPENCODE_DIR / "skills", "$HOME/.config/opencode/skills")
+        print(f"    Skills    {'ok' if rc == 0 else 'FAILED'}")
+        if rc:
+            failures.append(f"{host}:skills")
+            for line in out.strip().splitlines()[-3:]:
+                print(f"      {line}"[:200])
 
         if not vscode:
             continue
