@@ -205,6 +205,9 @@ in the generator output and prune or re-key those entries.
   canonical model, with each entry's aliases listed under that deployment's
   `aliases` (no separate alias deployments)
 - `limit sanity` says ok, and the models you touched print plausible context/input/output
+- the `synced content` block lists the counts that moved (OpenCode agents,
+  commands, both skill trees as dirs/files, Copilot agents/skills), and
+  step 6 prints the same counts per host channel
 - the model is reachable end to end: `curl $LITELLM_SERVER/v1/models` contains
   the `desktop.*` / `desktop2.*` / `server.*` id, a one-line completion through
   that id works, and `GET /v1/models/<alias>` reports its `context_length`

@@ -315,6 +315,29 @@ def _tar_filter(info: tarfile.TarInfo) -> tarfile.TarInfo | None:
     return info
 
 
+def _tree_stats(path: Path) -> tuple[int, int]:
+    """(entries, files) of a tree, caches excluded — the counts a sync reports."""
+    if not path.is_dir():
+        return 0, 0
+    files = [p for p in path.rglob("*") if p.is_file()
+             and "__pycache__" not in p.parts and ".git" not in p.parts
+             and p.suffix not in (".pyc", ".pyo") and p.name != ".DS_Store"]
+    entries = sum(1 for p in path.iterdir() if p.is_dir())
+    return entries, len(files)
+
+
+def _md_count(path: Path) -> int:
+    return len(list(path.glob("*.md"))) if path.is_dir() else 0
+
+
+def _copilot_counts() -> tuple[int, int]:
+    agents = VSCODE_DIR / "copilot" / "agents"
+    skills = VSCODE_DIR / "copilot" / "skills"
+    n_agents = len(list(agents.glob("*.agent.md"))) if agents.is_dir() else 0
+    n_skills = sum(1 for p in skills.iterdir() if p.is_dir()) if skills.is_dir() else 0
+    return n_agents, n_skills
+
+
 def push_dir(host: str, local: Path, remote: str) -> tuple[int, str]:
     """Overlay a directory onto a host (tar over ssh).
 
@@ -345,6 +368,11 @@ def sync_remote(hosts: list[str], vscode: bool) -> list[str]:
         print("  no remote machines configured")
         return []
     failures: list[str] = []
+    oc_dirs, oc_files = _tree_stats(OPENCODE_DIR / "skills")
+    sh_dirs, sh_files = _tree_stats(AGENTS_SKILLS_DIR)
+    n_agents = _md_count(OPENCODE_DIR / "agents")
+    n_models = len(vscode_model_keys())
+    cp_agents, cp_skills = _copilot_counts()
     for host in hosts:
         rc, out = ssh_capture(host, PROBE)
         if rc != 0:
@@ -357,7 +385,8 @@ def sync_remote(hosts: list[str], vscode: bool) -> list[str]:
         print(f"  {host}:")
         if "opencode" in have:
             rc, out = ssh_capture(host, PULL.replace("$DIR", "$HOME/.config/opencode"))
-            print(f"    OpenCode  {'ok' if rc == 0 else 'FAILED'}")
+            suffix = f" ({n_agents} agents, {oc_dirs} skills)" if rc == 0 else ""
+            print(f"    OpenCode  {'ok' if rc == 0 else 'FAILED'}{suffix}")
             if rc:
                 failures.append(f"{host}:opencode")
                 for line in out.strip().splitlines()[-3:]:
@@ -376,14 +405,16 @@ def sync_remote(hosts: list[str], vscode: bool) -> list[str]:
             rc, out = ssh_capture(host, PULL.replace("$DIR", "$HOME/.agents"))
         else:
             rc, out = push_dir(host, AGENTS_SKILLS_DIR, "$HOME/.agents/skills")
-        print(f"    Shared    {'ok' if rc == 0 else 'FAILED'}")
+        suffix = f" ({sh_dirs} dirs, {sh_files} files)" if rc == 0 else ""
+        print(f"    Shared    {'ok' if rc == 0 else 'FAILED'}{suffix}")
         if rc:
             failures.append(f"{host}:shared")
             for line in out.strip().splitlines()[-3:]:
                 print(f"      {line}"[:200])
 
         rc, out = push_dir(host, OPENCODE_DIR / "skills", "$HOME/.config/opencode/skills")
-        print(f"    Skills    {'ok' if rc == 0 else 'FAILED'}")
+        suffix = f" ({oc_dirs} dirs, {oc_files} files)" if rc == 0 else ""
+        print(f"    Skills    {'ok' if rc == 0 else 'FAILED'}{suffix}")
         if rc:
             failures.append(f"{host}:skills")
             for line in out.strip().splitlines()[-3:]:
@@ -397,7 +428,8 @@ def sync_remote(hosts: list[str], vscode: bool) -> list[str]:
                 PULL.replace("$DIR", "$HOME/.config/Code/User")
                 + ' && cd "$HOME/.config/Code/User" && uv run gen_vscode_models.py apply',
             )
-            print(f"    VS Code   {'ok' if rc == 0 else 'FAILED'}")
+            suffix = f" ({n_models} models)" if rc == 0 else ""
+            print(f"    VS Code   {'ok' if rc == 0 else 'FAILED'}{suffix}")
             if rc:
                 failures.append(f"{host}:vscode")
                 for line in out.strip().splitlines()[-3:]:
@@ -412,14 +444,16 @@ def sync_remote(hosts: list[str], vscode: bool) -> list[str]:
                 ' && if [ -f gen_copilot.py ]; then uv run gen_copilot.py apply;'
                 ' else echo "no gen_copilot.py in this checkout"; fi',
             )
-            print(f"    Copilot   {'ok' if rc == 0 else 'FAILED'}")
+            suffix = f" ({cp_agents} agents, {cp_skills} skills)" if rc == 0 else ""
+            print(f"    Copilot   {'ok' if rc == 0 else 'FAILED'}{suffix}")
             if rc:
                 failures.append(f"{host}:copilot")
                 for line in out.strip().splitlines()[-3:]:
                     print(f"      {line}"[:200])
         elif "copilot" in have:
             rc, out = push_dir(host, VSCODE_DIR / "copilot", "$HOME/.copilot")
-            print(f"    Copilot   {'ok' if rc == 0 else 'FAILED'}")
+            suffix = f" ({cp_agents} agents, {cp_skills} skills)" if rc == 0 else ""
+            print(f"    Copilot   {'ok' if rc == 0 else 'FAILED'}{suffix}")
             if rc:
                 failures.append(f"{host}:copilot")
                 for line in out.strip().splitlines()[-3:]:
@@ -490,6 +524,20 @@ def print_limit_sanity(path: Path, note: str = "") -> None:
     for k, c, i, o in limits:
         if any(w.lower() in k.lower() for w in WATCH):
             print(f"  {k}: context {c}, input {i}, output {o}")
+
+
+def print_synced_content() -> None:
+    """Counts of everything a sync distributes (agents, skills, Copilot)."""
+    oc_dirs, oc_files = _tree_stats(OPENCODE_DIR / "skills")
+    sh_dirs, sh_files = _tree_stats(AGENTS_SKILLS_DIR)
+    cp_agents, cp_skills = _copilot_counts()
+    print("\nsynced content (ai.home counts)")
+    print(f"  OpenCode agents     {_md_count(OPENCODE_DIR / 'agents')}")
+    print(f"  commands            {_md_count(OPENCODE_DIR / 'commands')}")
+    print(f"  opencode skills     {oc_dirs} dirs / {oc_files} files")
+    print(f"  shared skills       {sh_dirs} dirs / {sh_files} files")
+    print(f"  Copilot agents      {cp_agents}")
+    print(f"  Copilot skills      {cp_skills}")
 
 
 def print_remote(remote: list[str], failures: list[str] | None) -> None:
@@ -760,6 +808,7 @@ def dry_run_report(remote: list[str]) -> None:
 
         print_limit_sanity(generated or OPENCODE_DIR / "opencode.jsonc",
                            ", generated" if generated else "")
+        print_synced_content()
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -793,6 +842,7 @@ def report(litellm: list[dict], before: set[str], oc_before: set[str], vs_before
                                             if vs_now != vs_before else "   (no change)"))
 
     print_limit_sanity(OPENCODE_DIR / "opencode.jsonc")
+    print_synced_content()
     print_remote(remote, remote_failures)
 
 
