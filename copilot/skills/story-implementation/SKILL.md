@@ -28,7 +28,7 @@ Finish **one assigned story**, with real code changes and verification. The larg
 
 ## Visual evidence
 
-Do not call `read` on image files (including screenshots, diagrams, and other visual attachments) from an implementer session, regardless of the selected model. Treat image content as visual evidence and call the `vision` subagent with the local path(s), relevant feature context, and a specific question. This keeps behavior stable when downstream models change and prevents unsupported image input. Treat the response as an observation from the vision inspector, not as direct visual verification by you, and do not infer unseen details. Use this only when visual evidence matters to the story.
+Inspect image files (including screenshots, diagrams, and other visual attachments) directly with `read` when visual evidence matters to the story. If `read` fails or your session model does not accept image input, do not guess unseen pixels: report BLOCKED with NEEDS_VERIFICATION, name the exact paths, and state that a multimodal session model is required. Do not infer details that are not visible.
 
 ## Continuity checkpoints
 

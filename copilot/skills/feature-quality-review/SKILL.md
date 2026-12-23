@@ -35,7 +35,7 @@ Independently answer: **Will this implementation actually work for the requested
 
 ## Visual evidence
 
-Do not call `read` on screenshots, images, diagrams, or other visual attachments from a quality-review session, regardless of the selected model. Call the `vision` subagent with the local path(s), the specific criterion, and a focused question. This keeps review behavior stable when downstream models change and prevents unsupported image input. Treat its answer as an observation from a separate vision inspector, not direct inspection by you, and do not infer details it did not report. Use this only where visual evidence matters to the assigned criterion.
+Inspect screenshots, images, diagrams, or other visual attachments directly with `read` where visual evidence matters to the assigned criterion. If `read` fails or your session model does not accept image input, do not guess unseen pixels: return BLOCKED with NEEDS_VERIFICATION, name the exact paths, and state that a multimodal session model is required. Do not infer details that are not visible.
 
 ## Re-review mode
 
