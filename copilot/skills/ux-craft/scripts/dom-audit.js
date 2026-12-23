@@ -363,6 +363,93 @@
       }
     }
 
+    // 2b. Semantics & platform basics (distilled from Modern Web Guidance)
+    if (!(document.documentElement.getAttribute("lang") || "").trim()) {
+      report(
+        "warn",
+        "html-lang-missing",
+        "html",
+        "Document has no lang attribute; screen readers cannot select the correct voice/pronunciation.",
+        "(missing)",
+        "lang attribute on <html>"
+      );
+    }
+    for (const img of document.querySelectorAll("img")) {
+      const st = getComputedStyle(img);
+      if (st.display === "none" || st.visibility === "hidden") continue;
+      if (!img.hasAttribute("alt")) {
+        report(
+          "error",
+          "missing-alt",
+          shortSelector(img),
+          'Image has no alt attribute (use alt="" only for purely decorative images).',
+          "(missing)",
+          "alt attribute"
+        );
+      }
+    }
+    for (const el of document.querySelectorAll("[tabindex]")) {
+      const ti = parseInt(el.getAttribute("tabindex"), 10);
+      if (Number.isFinite(ti) && ti > 0) {
+        report(
+          "warn",
+          "positive-tabindex",
+          shortSelector(el),
+          `Positive tabindex (${ti}) breaks natural tab order; use 0 (focusable in page order) or -1 (programmatic focus only).`,
+          String(ti),
+          "tabindex 0 or -1"
+        );
+      }
+    }
+    for (const el of document.querySelectorAll('[role="button"]')) {
+      if (!["BUTTON", "A", "INPUT"].includes(el.tagName) && !el.hasAttribute("tabindex")) {
+        report(
+          "warn",
+          "button-not-focusable",
+          shortSelector(el),
+          'Element with role="button" is not focusable (no tabindex); keyboard users cannot reach it. Prefer a native <button>.',
+          "(no tabindex)",
+          'native <button> or tabindex="0" with keyboard handlers'
+        );
+      }
+    }
+    const AUTOCOMPLETE_HINT =
+      /(mail|tel|phone|postal|zip|address|street|cc-|credit|card-number|expiry|cvc|cvv|password|username|user-name|full-name|given-name|family-name)/i;
+    for (const el of document.querySelectorAll("input, select, textarea")) {
+      const type = (el.getAttribute("type") || "").toLowerCase();
+      if (["hidden", "submit", "button", "reset", "image"].includes(type)) continue;
+      const st = getComputedStyle(el);
+      if (st.display === "none" || st.visibility === "hidden") continue;
+      const hasLabel =
+        (el.labels && el.labels.length > 0) ||
+        el.closest("label") ||
+        (el.getAttribute("aria-label") || "").trim() ||
+        (el.getAttribute("aria-labelledby") || "").trim();
+      if (!hasLabel) {
+        report(
+          "error",
+          "unlabeled-form-control",
+          shortSelector(el),
+          "Form control has no associated <label>, aria-label, or aria-labelledby (a placeholder is not a label).",
+          "(unlabeled)",
+          "associated <label for> or wrapping <label>"
+        );
+      }
+      if (el.tagName === "INPUT" && !el.hasAttribute("autocomplete")) {
+        const hintSource = `${type} ${el.getAttribute("name") || ""} ${el.id || ""}`;
+        if (type === "email" || type === "tel" || AUTOCOMPLETE_HINT.test(hintSource)) {
+          report(
+            "warn",
+            "missing-autocomplete",
+            shortSelector(el),
+            "Input looks like email/phone/address/payment/identity data but has no autocomplete token; autofill and password managers cannot help users.",
+            "(missing)",
+            "autocomplete token (e.g. email, tel, cc-number)"
+          );
+        }
+      }
+    }
+
     // 3. Collect typography stats & per-element checks
     const bodySizes = [];
     const headingSizes = [];

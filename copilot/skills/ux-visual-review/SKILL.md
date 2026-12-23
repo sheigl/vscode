@@ -41,7 +41,7 @@ Judge both desktop (`1440×900`) and mobile (`390×844`) against these six dimen
    - **Power-user / stress check:** is information density appropriate, are data/tables scannable (`tabular-nums`), and do empty/error/long-text edges look accounted for?
    - **Mobile user check (`390×844`):** zero horizontal clipping/overflow, comfortable padding from screen edges, readable text without zooming, primary actions reachable and tap-sized (`≥44px`)?
 5. **Craft Floor & Design Specificity**
-   - Flag any AI-slop tells even if automated checks missed them: repetitive 3-column icon-above-heading card grids, nested cards, uppercase micro-kickers above headings, gradient text, decorative glow halos, side-stripe accent bars on rounded boxes, emoji icons, filler copy, or generic template sameness.
+   - Flag any AI-slop tells even if automated checks missed them: repetitive 3-column icon-above-heading card grids, nested cards, uppercase micro-kickers above headings, gradient text, decorative glow halos, side-stripe accent bars on rounded boxes, emoji icons, filler copy, generic template sameness, or hand-rolled div widgets (modal, dropdown, tabs, toggle) where a native dialog/popover/select/switch pattern exists.
    - Check optical alignment: icons vertically centered with labels, consistent corner radii, crisp image aspect ratios (no stretching or pixelation).
 6. **System & Mechanical Integrity**
    - Does the render faithfully match `DESIGN.md` palette, typography, corner language, elevation, and Named Rules?

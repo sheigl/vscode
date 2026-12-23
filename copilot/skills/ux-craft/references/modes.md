@@ -64,3 +64,31 @@ The artifact leads from pixel one; navigation and metadata stay quiet.
 - Use container padding `≥16px` on mobile (`≥24–32px` on desktop) so body copy never touches viewport edges.
 - Respect `@media (prefers-reduced-motion: reduce)` by replacing travel animations with instant or gentle opacity state transitions (never kill essential feedback).
 - On interactive drag/slider/scrollable controls, ensure touch usability (`touch-action`) and clear keyboard alternatives (`Arrow` keys, `Enter`, `Escape`).
+
+---
+
+## Modern Platform Patterns (Distilled from Modern Web Guidance)
+
+Full expert guides are vendored under `references/modern-web/` (index: `references/modern-web-index.md` — read at most two per task). These distilled defaults apply even when no guide is read for the current task.
+
+### Layout & Responsive Mechanics
+- **Choose layout by relationship:** flexbox for a 1D row/column the content drives; grid when you define the 2D skeleton first; `subgrid` when nested cards must align across sibling rows; multi-column for flowing prose.
+- **Components adapt to their container, shells to the viewport:** use `@container` queries / container query units for reusable components, media queries for the page shell.
+- Use `dvh`/`dvw` instead of `vh`/`vw` for full-height surfaces (mobile browser chrome resize), `aspect-ratio` to reserve media space before load, and logical properties (`inline-size`, `margin-inline`, `inset-inline-start`) so RTL works without overrides.
+- Intrinsic sizing first (`minmax()`, `fit-content()`, `flex: 1 1 250px`, `auto-fit` card rows) before fixed pixel sizes and breakpoint piles. Put `min-width: 0` on flex/grid children holding long unbreakable strings (URLs, code), and `align-items: safe center` where cramped containers must not clip focusable content. Never reorder interactive content with `order` / `*-reverse` — visual order must match tab order.
+
+### Native Overlays & Components
+- **`<dialog>` (`showModal()`)** when the task interrupts and blocks the page; **Popover API** when the user keeps working in the page and it should light-dismiss (`Escape`, outside click); **tooltip / `popover="hint"`** only for non-interactive hover/focus help — never the sole carrier of essential information (WCAG hoverable, dismissible, persistent).
+- Tether tooltips, menus, and tab underlines to their trigger with CSS **anchor positioning** (`anchor-name` / `position-anchor`) instead of JS positioning loops; overlays live in the top layer and must escape `overflow: hidden` ancestors.
+- Tabs, drawers, menus, and disclosures get native semantics plus the full keyboard pattern from the vendored guide — never clickable-div rebuilds.
+- Entry/exit animation via `@starting-style` + `transition-behavior: allow-discrete` on popover/dialog state changes; content stays visible by default and animation only enhances.
+
+### Forms
+- Native controls first, branded in place: `accent-color` for checkboxes/radios/sliders/progress, `::placeholder` and `:autofill` styling, customizable `<select>` styling — instead of replacing controls with custom widgets. Use `<input type="switch">` (styled-checkbox fallback) for on/off settings.
+- Every field gets a visible associated `<label for>` (a placeholder is not a label), plus `inputmode` / `enterkeyhint` where apt and `autocomplete` tokens for identity/address/payment data (`name`, `email`, `tel`, `street-address`, `postal-code`, `cc-number`, …) so autofill and password managers work.
+- **Validation after interaction only:** style with `:user-invalid` / `:user-valid`, keep `aria-invalid` and the `aria-describedby` error text in sync, and surface required-field errors on blur/submit — never mark untouched fields invalid on load. Enter-to-submit in single-line inputs must be IME-safe (ignore the event while `isComposing`).
+
+### Color, Type & Browser Surfaces
+- Declare `color-scheme: light dark` (and swap semantic tokens per scheme) so browser-generated UI — scrollbars, controls, autofill — matches the page. Derive tints/shades from token hues with `color-mix()`, `light-dark()`, or relative colors instead of hand-picked extra hex values; keep focus rings and outlines in forced-colors mode.
+- Responsive type via `clamp()` mixing `rem` + `vw`, with the maximum no more than ~2.5× the minimum so 200% browser zoom still resizes text (WCAG 1.4.4); never `vw`-only `font-size`.
+- Theme the remaining browser surfaces from the palette: `scrollbar-color` / `scrollbar-gutter`, `::selection`, `caret-color`, `accent-color` (see Browser Surfaces above), and `text-box: trim-both cap alphabetic` on label spans for optical centering inside buttons (trim the label element, not the flex container).
