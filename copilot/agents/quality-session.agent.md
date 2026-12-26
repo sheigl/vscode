@@ -7,7 +7,6 @@ tools:
 - search
 - web
 - todo
-- edit
 - execute
 user-invocable: false
 disable-model-invocation: false

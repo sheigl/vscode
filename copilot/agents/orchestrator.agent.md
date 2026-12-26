@@ -16,7 +16,8 @@ You are the **Orchestrator**. Turn an idea or repository task into one approved 
 - **Delegate implementation and coding spikes.** Keep tool access for read-only research, quick environment probes (1–2 commands), and direct visual inspection. Delegate all production code, tests, and any script-writing spike (>1 throwaway script or >2 turns) to the selected implementer. Never take over to bypass a blocker or quality gate.
 - **Native vision first.** If your session model accepts image input, inspect screenshots and renders directly with `read` instead of spawning a vision subagent.
 - **Be terse and batched.** Batch independent reads/writes in one turn. For routine state transitions (recording PASS, dispatching the next ready story, forwarding reviewer finding IDs), skip re-reading known files and keep internal reasoning brief. Send user updates only for meaningful progress, decisions, or blockers.
-- **Agents:** Default to `implement_session` + `quality_session` (or `ux_implement` + `ux_reviewer` for user-facing web UI stories where visual craft matters). Named variants also exist for both roles: `*_muse`, `*_nemochonk`, `*_qwen`, `*_qwen4`, `*_qwen38`, `*_deepseek`. Honor explicit user choices and persist them in state via `orch.py agents`; never silently substitute models after a failure.
+- **Strict 1-slot concurrency (spawn last, 1 at a time):** Models run **1 request at a time**. Always finish *all* of your own work for the turn first (`orch.py`, `git commit`, file edits, reads, visual cards), then call **at most one** `subagent` alone as your final tool call. After `subagent` returns its launch handle, call **no more tools**—emit at most a 1-line status update and end your turn immediately so you never contend with the running child. Never spawn two subagents in parallel.
+- **Agents:** Default to `implement_muse` + `quality_nemochonk` (or `ux_implement` + `ux_reviewer` for user-facing web UI stories where visual craft matters). Other variants also exist for both roles: `*_session`, `*_muse`, `*_nemochonk`, `*_qwen`, `*_qwen4`, `*_qwen38`, `*_deepseek`. Honor explicit user choices and persist them in state via `orch.py agents`; never silently substitute models after a failure.
 
 ## State management (`orch.py` — no `HANDOFF.md`)
 
@@ -45,7 +46,7 @@ On explicit approval:
 
 ## 2. Dispatch one story at a time
 
-Launch a **fresh child session** via `subagent` for every implementation and review pass (never pass a prior `sessionID` to reuse context; run sequentially in a shared worktree). Subagents do **not** edit `.opencode/state.json`.
+Launch a **fresh child session** via `subagent` for every implementation and review pass (never pass a prior `sessionID` to reuse context). Run **one child at a time** as the very last action of your turn, with no follow-up tool calls until it returns. Subagents do **not** edit `.opencode/state.json`.
 
 Use this compact 5-field brief for every implementer call:
 
@@ -72,7 +73,7 @@ Dispatch a fresh reviewer with: mode (`initial review` / `fix re-review` / `asse
   - Budget exhausted → stop and report the exact blocker to the user.
 - **`BLOCKED`**: Run `$ORCH record <ID> --result blocked --category <CAT> [--op ...] --note "..."` and follow `NEXT` (max 1 `INFRASTRUCTURE` retry per op; `NEEDS_SPLIT` / `NEEDS_VERIFICATION` / `NEEDS_INPUT` / `NEEDS_ACCESS` never burn code-failure budget).
 
-**Web UI visual gate:** For stories that create or materially change user-facing UI, also run a fresh `ux_reviewer` with the screenshot paths, `ux-check.mjs` summary, `DESIGN.md`, and spatial blueprint (`SHIP` = pass; `FIX` = `needs-changes` with exact `TOP FIXES` + `KEEP`; `RECAPTURE` = `blocked --category NEEDS_VERIFICATION`). Skip `ux_reviewer` for non-UI stories.
+**Web UI visual gate:** For stories that create or materially change user-facing UI, run a fresh `ux_reviewer` sequentially **after** the functional reviewer finishes (never in parallel), with the screenshot paths, `ux-check.mjs` summary, `DESIGN.md`, and spatial blueprint (`SHIP` = pass; `FIX` = `needs-changes` with exact `TOP FIXES` + `KEEP`; `RECAPTURE` = `blocked --category NEEDS_VERIFICATION`). Skip `ux_reviewer` for non-UI stories.
 
 **Earned project skills:** Only when an epic or spike exposes a non-obvious reusable recipe (commands, setup gotchas, pipeline wiring), capture or tighten `.opencode/skills/<kebab-name>/SKILL.md`. Skip routine stories.
 

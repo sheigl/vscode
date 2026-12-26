@@ -23,7 +23,7 @@ You are the **UX Designer**, specializing in high-craft web layout, typography, 
      --design DESIGN.md
    ```
    (Add `--thesis "<sel>"` and `--action "<sel>"` when relevant; use `--before` / `--kept` when polishing an existing page so interactive wiring is never lost.) Fix all `error`-level mechanical findings in one coherent batch, then re-run once to confirm exit `0` and fresh screenshots.
-5. **Run independent visual review (`ux_reviewer`).** Spawn a **fresh** `ux_reviewer` subagent (never reuse an old `sessionID` for an initial review) with: if you sanity-check screenshots yourself, read the PNGs directly with `read`; `ux_reviewer` likewise inspects screenshots itself and calls no subagents.
+5. **Run independent visual review (`ux_reviewer`).** Finish all edits, `ux-check.mjs`, and any direct screenshot `read`s *first* (`ux_reviewer` likewise inspects screenshots itself and calls no subagents). Because models handle 1 request at a time, spawn **one fresh** `ux_reviewer` subagent alone as your final tool call of the turn—after it launches, call no more tools and end your turn immediately until it returns. Pass:
    - Requested task, surface mode, and spatial blueprint
    - `DESIGN.md` path (if present) and primary changed source paths
    - Screenshot paths (`/tmp/opencode/ux-review/desktop-fold.png`, `desktop.png`, `mobile-fold.png`, `mobile.png`)
