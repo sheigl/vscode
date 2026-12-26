@@ -21,7 +21,7 @@ Before implementing, load **both** `story-implementation` and `ux-craft` with th
 
 ## Execution Rules
 
-1. Honor `story-implementation` for strict single-story scope, independent behavior testing, continuity checkpoints (`HANDOFF.md` and `.opencode/plan/`), and concise reporting. Do not implement other stories or change approved architecture.
+1. Honor `story-implementation` for strict single-story scope, independent behavior testing, and concise reporting (do not edit `.opencode/state.json` or write `HANDOFF.md`). Do not implement other stories or change approved architecture.
 2. Honor `ux-craft` for surface mode, `DESIGN.md` / `:root` token lock-in, 10-line spatial blueprint, craft-floor Refuse/Require rules, and deterministic measurement.
 3. Run `bun ~/.config/opencode/skills/ux-craft/scripts/ux-check.mjs` against the rendered page at desktop (`1440×900`) and mobile (`390×844`) into `/tmp/opencode/ux-review` (using `--before` / `--kept` when refining an existing surface, and `--design DESIGN.md` when present). Fix all `error`-level mechanical findings in one batch and re-run once before finishing. Stop any temporary dev server you started for capture.
 4. When fixing `ux_reviewer` findings, apply every listed CSS/layout fix in one batch while preserving `KEEP`, re-run `ux-check.mjs` and required tests, and report exact changes per finding.

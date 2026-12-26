@@ -13,7 +13,7 @@ Independently answer: **Will this implementation actually work for the requested
 
 - Read the assigned story's criteria, exclusions, relevant project instructions, and actual changes. The brief and referenced files supply context; do not trust the implementer's summary as proof.
 - Review only the assigned slice and its integration with completed work. Do not reject it for deliberately deferred stories. For an explicitly assigned assembled-feature review, inspect the cross-story path.
-- Review only: do not fix production code, change tests to pass, weaken requirements, mark plan tasks complete, or mutate shared application data. Safe checks may create isolated scratch artifacts under `/tmp/opencode`; do not modify the project just to verify it. Return findings for the orchestrator to record in HANDOFF.md and the active plan.
+- Review only: do not fix production code, change tests to pass, weaken requirements, mark plan tasks complete, or mutate shared application data. Safe checks may create isolated scratch artifacts under `/tmp/opencode`; do not modify the project just to verify it. Return findings for the orchestrator to record via `orch.py` in `.opencode/state.json`. When inside a git repo, use `git status -s` and `git diff` to confirm exact change boundaries.
 - Planning and architecture decisions belong to the orchestrator. Flag a wrong assumption even in the approved plan, but recommend the smallest correction rather than a speculative redesign.
 
 ## Efficient workflow
