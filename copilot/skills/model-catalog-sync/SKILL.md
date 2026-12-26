@@ -14,6 +14,7 @@ is generated. Manual edits to the generated files are lost on the next run.
 
 | # | Where | What | Produces |
 |---|---|---|---|
+| 0 | **ai.home repos** | auto-commit + push any uncommitted changes (opencode-config, VS Code repo, agents-config) | nothing edited on ai.home is left uncommitted for step 6 to miss |
 | 1 | ai.home, desktop2.home, server.home | `~/.config/llama-swap/config.yaml` | the served models (entry name + aliases) |
 | 2 | **the gateway** (`$LITELLM_SERVER`, llm_router) | `POST /api/v1/providers/{id}/models/preview` then `…/models/sync`, one provider per machine, then `PUT /api/v1/models/{id}` to fold each entry's aliases into its deployment's `aliases` | the served model list: one deployment per canonical upstream model, with llama-swap's aliases on the deployment (`aliases` array) instead of one deployment per alias; metadata discovered from llama-swap, prune on a build that has it (see *When the gateway image lags*) |
 | 3 | **ai.home** | `~/.config/opencode/scripts/gen_litellm_models.py` | `~/.config/opencode/opencode.jsonc`, commit + push |
@@ -99,6 +100,20 @@ unconditional: syncing either would delete that machine's models. Every step is
 idempotent, so re-running is always safe. The script finishes with a
 before/after diff, a limit sanity check and the per-host result for the other
 machines.
+
+Before anything else (step 0), `sync.py` commits and pushes any uncommitted
+changes in the three ai.home repos (opencode-config, the VS Code repo,
+agents-config), so agents/skills/scripts edited on ai.home actually reach the
+other machines: step 6 delivers those via git pull, and the tar overlay
+alone left hosts half-synced (new skills, old orchestrator). `git add -A`
+respects each repo's `.gitignore`, and secret-named files (`service.json`,
+`.env`, `*.pem`, `*.key`, `*credential*`) are left unstaged and reported.
+`--dry-run` only reports what would be committed. A clean repo that is ahead
+of its upstream is pushed too, so an earlier failed push is retried. A
+pre-sync commit or push that fails aborts the run — hosts pull from the
+remotes, so an unpushed commit would be silently skipped everywhere. If a
+change is not ready to share, commit or stash it yourself first: step 0
+will happily commit work in progress.
 
 To skip the remote machines, set `MODEL_SYNC_REMOTE_HOSTS=` (empty). To target
 just one, set it to a comma-separated list of ssh hosts.
@@ -189,6 +204,7 @@ in the generator output and prune or re-key those entries.
 | Model missing from the gateway | llama-swap entry parked/renamed, or the provider was skipped (unreachable) | run `sync.py`; check the entry is not commented and the machine is up |
 | `sync.py` prints `skipped: unreachable` / `empty inventory` | step 2 will not prune a machine it cannot read | bring that llama-swap up and re-run; the other providers were still synced |
 | Model in OpenCode but not in VS Code | step 6's `apply` failed, or that machine is offline | fix the host, re-run `sync.py`; manual `uv run gen_vscode_models.py apply` there |
+| Host has new skills but old agents/orchestrator/templates | those files were uncommitted on ai.home, so no pull could deliver them (the step-6 tar carries skills only) | step 0 auto-commits now; if seen from an older run, commit+push on ai.home and re-run `sync.py` |
 | Step 6 prints `FAILED` for a host | ssh unreachable, or its checkout has local edits to a pulled file | fix the host/checkout, re-run `sync.py`; the other steps are no-ops |
 | Embedding/reranker ids listed as "not generated" | they are deliberately skipped (not chat models) | ignore |
 | Overrides reported as matching no model | the model was parked or renamed | prune them, or re-key |
@@ -205,6 +221,9 @@ in the generator output and prune or re-key those entries.
   canonical model, with each entry's aliases listed under that deployment's
   `aliases` (no separate alias deployments)
 - `limit sanity` says ok, and the models you touched print plausible context/input/output
+- step 0 reports every ai.home repo clean, or shows the auto-commit it made
+  and pushed; a half-synced host (new skills, old agents) usually means
+  step 0 was skipped or its push failed
 - the `synced content` block lists the counts that moved (OpenCode agents,
   commands, both skill trees as dirs/files, Copilot agents/skills), and
   step 6 prints the same counts per host channel

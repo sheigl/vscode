@@ -7,6 +7,9 @@
 
 The chain, in order:
 
+  0. commit+push any uncommitted changes in the ai.home repos (opencode-config,
+     the VS Code repo, agents-config), so agents/skills/scripts edited here
+     actually reach the other machines; --dry-run only reports them
   1. llama-swap configs on ai.home / desktop2.home / server.home  (source of truth)
   2. POST /api/v1/providers/{id}/models/preview then /models/sync on the gateway;
      then PUT /api/v1/models/{id} to fold each llama-swap entry's aliases onto
@@ -45,12 +48,14 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 import urllib.request
 from pathlib import Path
 
 OPENCODE_DIR = Path(os.environ.get("MODEL_SYNC_OPENCODE_DIR", "~/.config/opencode")).expanduser()
 VSCODE_DIR = Path(os.environ.get("MODEL_SYNC_VSCODE_DIR", "~/.config/Code/User")).expanduser()
 AGENTS_SKILLS_DIR = Path(os.environ.get("MODEL_SYNC_AGENTS_SKILLS_DIR", "~/.agents/skills")).expanduser()
+AGENTS_DIR = Path(os.environ.get("MODEL_SYNC_AGENTS_DIR", "~/.agents")).expanduser()
 WATCH = [w for w in os.environ.get("MODEL_SYNC_WATCH", "flash-next").split(",") if w]
 
 
@@ -846,10 +851,92 @@ def report(litellm: list[dict], before: set[str], oc_before: set[str], vs_before
     print_remote(remote, remote_failures)
 
 
+_SECRET_NAMES = {"service.json", ".env"}
+_SECRET_SUFFIXES = (".pem", ".key")
+
+
+def _git(repo: Path, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True)
+
+
+def commit_uncommitted(dry: bool) -> None:
+    """Commit+push anything uncommitted in the ai.home repos, before syncing.
+
+    Covers opencode-config, the VS Code repo and agents-config. Ignored
+    files are untouched (git add -A respects .gitignore) and secret-named
+    files are left unstaged. --dry-run only reports what would be committed.
+    A clean repo that is ahead of its upstream is pushed too, so a failed
+    push from an earlier run is retried here. Aborts the sync on failure:
+    hosts pull from the remotes, so an unpushed commit would be silently
+    skipped by every other machine.
+    """
+    for repo in (OPENCODE_DIR, VSCODE_DIR, AGENTS_DIR):
+        if not (repo / ".git").exists():
+            print(f"  {repo}: no git repo, skipped")
+            continue
+        label = str(repo).replace(str(Path.home()), "~")
+        status = _git(repo, "status", "--porcelain").stdout.strip()
+        ahead = _git(repo, "rev-list", "--count", "@{upstream}..HEAD")
+        ahead_n = (int(ahead.stdout.strip())
+                   if ahead.returncode == 0 and ahead.stdout.strip().isdigit() else 0)
+        if not status and not ahead_n:
+            print(f"  {label}: clean")
+            continue
+        if dry:
+            if status:
+                files = status.splitlines()
+                print(f"  {label}: would commit {len(files)} uncommitted file(s) + push:")
+                for line in files[:12]:
+                    print(f"    {line}")
+                if len(files) > 12:
+                    print(f"    ... and {len(files) - 12} more")
+            else:
+                print(f"  {label}: would push {ahead_n} commit(s)")
+            continue
+        did_commit = False
+        if status:
+            _git(repo, "add", "-A")
+            staged = _git(repo, "diff", "--cached", "--name-only").stdout.splitlines()
+            skipped = [f for f in staged
+                       if Path(f).name in _SECRET_NAMES
+                       or f.endswith(_SECRET_SUFFIXES)
+                       or "credential" in Path(f).name.lower()]
+            for f in skipped:
+                _git(repo, "restore", "--staged", "--", f)
+                print(f"  {label}: left unstaged (secret-named): {f}")
+            staged = [f for f in staged if f not in skipped]
+            if staged:
+                body = "\n".join(f"- {f}" for f in staged[:50])
+                if len(staged) > 50:
+                    body += f"\n... and {len(staged) - 50} more"
+                c = _git(repo, "commit", "-q", "-m",
+                         "sync: auto-commit uncommitted changes before syncing",
+                         "-m", body)
+                if c.returncode != 0:
+                    fail(f"pre-sync commit failed in {label}: "
+                         f"{(c.stderr or c.stdout).strip()[:200]}")
+                short = _git(repo, "rev-parse", "--short", "HEAD").stdout.strip()
+                print(f"  {label}: committed {len(staged)} file(s) ({short})")
+                did_commit = True
+        if not (did_commit or ahead_n):
+            continue
+        p = _git(repo, "push", "-q")
+        if p.returncode != 0:
+            time.sleep(3)
+            p = _git(repo, "push", "-q")
+        if p.returncode != 0:
+            fail(f"pre-sync push failed in {label}: "
+                 f"{(p.stderr or p.stdout).strip()[:200]}")
+        print(f"  {label}: pushed")
+
+
 def main() -> int:
     dry = "--dry-run" in sys.argv
     skip_vscode = "--no-vscode" in sys.argv
     need_env()
+
+    print("\n0. committing uncommitted changes in the ai.home repos ...")
+    commit_uncommitted(dry)
 
     print("1. reading the current catalog ...")
     try:
