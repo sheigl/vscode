@@ -3,6 +3,7 @@
     "implement-deepseek.agent.md",
     "implement-muse.agent.md",
     "implement-nemochonk.agent.md",
+    "implement-pool.agent.md",
     "implement-qwen.agent.md",
     "implement-qwen38.agent.md",
     "implement-qwen4.agent.md",
@@ -11,12 +12,15 @@
     "quality-deepseek.agent.md",
     "quality-muse.agent.md",
     "quality-nemochonk.agent.md",
+    "quality-pool.agent.md",
     "quality-qwen.agent.md",
     "quality-qwen38.agent.md",
     "quality-qwen4.agent.md",
     "quality-session.agent.md",
     "ux-designer.agent.md",
+    "ux-implement-pool.agent.md",
     "ux-implement.agent.md",
+    "ux-reviewer-pool.agent.md",
     "ux-reviewer.agent.md"
   ],
   "skills": [
