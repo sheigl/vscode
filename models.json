@@ -236,7 +236,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 188416,
+    "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
   {
@@ -245,7 +245,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 188416,
+    "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
   {
@@ -254,7 +254,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 188416,
+    "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
   {
@@ -263,25 +263,25 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 188416,
+    "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
   {
-    "id": "desktop.muse-glimmer-1.5-30b:q8_0-b65",
-    "name": "desktop.muse-glimmer-1.5-30b:q8_0-b65",
+    "id": "desktop.muse-glimmer-1.5-30b:UD-Q6_K_XL-b65",
+    "name": "desktop.muse-glimmer-1.5-30b:UD-Q6_K_XL-b65",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 188416,
+    "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
   {
-    "id": "desktop.muse-glimmer-1.5-30b:q8_0-b70",
-    "name": "desktop.muse-glimmer-1.5-30b:q8_0-b70",
+    "id": "desktop.muse-glimmer-1.5-30b:UD-Q6_K_XL-b70",
+    "name": "desktop.muse-glimmer-1.5-30b:UD-Q6_K_XL-b70",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 188416,
+    "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
   {
@@ -290,7 +290,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 188416,
+    "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
   {
@@ -299,7 +299,25 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 188416,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.muse-glimmer-1.5-q6-b65",
+    "name": "desktop.muse-glimmer-1.5-q6-b65",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.muse-glimmer-1.5-q6-b70",
+    "name": "desktop.muse-glimmer-1.5-q6-b70",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
   {
@@ -308,7 +326,7 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 188416,
+    "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
   {
@@ -317,7 +335,43 @@
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
-    "maxInputTokens": 188416,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.muse-glimmer-q6-b65",
+    "name": "desktop.muse-glimmer-q6-b65",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.muse-glimmer-q6-b70",
+    "name": "desktop.muse-glimmer-q6-b70",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.muse-q6-b65",
+    "name": "desktop.muse-q6-b65",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.muse-q6-b70",
+    "name": "desktop.muse-q6-b70",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
     "maxOutputTokens": 16384
   },
   {
