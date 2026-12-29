@@ -267,6 +267,42 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop.muse-glimmer-1.5-30b-unbound-b65",
+    "name": "desktop.muse-glimmer-1.5-30b-unbound-b65",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.muse-glimmer-1.5-30b-unbound-b70",
+    "name": "desktop.muse-glimmer-1.5-30b-unbound-b70",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.muse-glimmer-1.5-30b-unbound:Q6_K-b65",
+    "name": "desktop.muse-glimmer-1.5-30b-unbound:Q6_K-b65",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.muse-glimmer-1.5-30b-unbound:Q6_K-b70",
+    "name": "desktop.muse-glimmer-1.5-30b-unbound:Q6_K-b70",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop.muse-glimmer-1.5-30b:UD-Q6_K_XL-b65",
     "name": "desktop.muse-glimmer-1.5-30b:UD-Q6_K_XL-b65",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -321,6 +357,42 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop.muse-glimmer-1.5-unbound-b65",
+    "name": "desktop.muse-glimmer-1.5-unbound-b65",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.muse-glimmer-1.5-unbound-b70",
+    "name": "desktop.muse-glimmer-1.5-unbound-b70",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.muse-glimmer-1.5-unbound-q6-b65",
+    "name": "desktop.muse-glimmer-1.5-unbound-q6-b65",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.muse-glimmer-1.5-unbound-q6-b70",
+    "name": "desktop.muse-glimmer-1.5-unbound-q6-b70",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop.muse-glimmer-b65",
     "name": "desktop.muse-glimmer-b65",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -357,6 +429,42 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop.muse-glimmer-unbound-b65",
+    "name": "desktop.muse-glimmer-unbound-b65",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.muse-glimmer-unbound-b70",
+    "name": "desktop.muse-glimmer-unbound-b70",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.muse-glimmer-unbound-q6-b65",
+    "name": "desktop.muse-glimmer-unbound-q6-b65",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.muse-glimmer-unbound-q6-b70",
+    "name": "desktop.muse-glimmer-unbound-q6-b70",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop.muse-q6-b65",
     "name": "desktop.muse-q6-b65",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -368,6 +476,42 @@
   {
     "id": "desktop.muse-q6-b70",
     "name": "desktop.muse-q6-b70",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.muse-unbound-b65",
+    "name": "desktop.muse-unbound-b65",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.muse-unbound-b70",
+    "name": "desktop.muse-unbound-b70",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.muse-unbound-q6-b65",
+    "name": "desktop.muse-unbound-q6-b65",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.muse-unbound-q6-b70",
+    "name": "desktop.muse-unbound-q6-b70",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
@@ -1933,14 +2077,18 @@
     "name": "researcher",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
-    "vision": true
+    "vision": true,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
   },
   {
     "id": "researcher_group",
     "name": "researcher_group",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
-    "vision": true
+    "vision": true,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
   },
   {
     "id": "server.bonsai-27b-q1",
@@ -2010,6 +2158,8 @@
     "name": "vision",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
-    "vision": true
+    "vision": true,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
   }
 ]
