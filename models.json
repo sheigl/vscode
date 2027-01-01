@@ -224,6 +224,78 @@
     "vision": false
   },
   {
+    "id": "desktop.inkling",
+    "name": "desktop.inkling",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.inkling-2-mini",
+    "name": "desktop.inkling-2-mini",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.inkling-2-mini-b65",
+    "name": "desktop.inkling-2-mini-b65",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.inkling-2-mini-b70",
+    "name": "desktop.inkling-2-mini-b70",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.inkling-2-mini:UD-Q8_K_XL-b65",
+    "name": "desktop.inkling-2-mini:UD-Q8_K_XL-b65",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.inkling-2-mini:UD-Q8_K_XL-b70",
+    "name": "desktop.inkling-2-mini:UD-Q8_K_XL-b70",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.inkling-b65",
+    "name": "desktop.inkling-b65",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop.inkling-b70",
+    "name": "desktop.inkling-b70",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop.minimax-music3",
     "name": "desktop.minimax-music3",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -1120,6 +1192,15 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop2.muse-glimmer-1.5-30b-unbound:Q6_K-b580x3",
+    "name": "desktop2.muse-glimmer-1.5-30b-unbound:Q6_K-b580x3",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop2.muse-glimmer-1.5-30b:UD-Q6_K_XL-b580x3",
     "name": "desktop2.muse-glimmer-1.5-30b:UD-Q6_K_XL-b580x3",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -1147,6 +1228,24 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop2.muse-glimmer-1.5-unbound",
+    "name": "desktop2.muse-glimmer-1.5-unbound",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.muse-glimmer-1.5-unbound-q6",
+    "name": "desktop2.muse-glimmer-1.5-unbound-q6",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop2.muse-glimmer-q6",
     "name": "desktop2.muse-glimmer-q6",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -1156,8 +1255,35 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop2.muse-glimmer-unbound-q6",
+    "name": "desktop2.muse-glimmer-unbound-q6",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop2.muse-q6",
     "name": "desktop2.muse-q6",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.muse-unbound",
+    "name": "desktop2.muse-unbound",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.muse-unbound-q6",
+    "name": "desktop2.muse-unbound-q6",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
@@ -1453,6 +1579,15 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop2.qwen4-35b-a3b-q6-b580x3",
+    "name": "desktop2.qwen4-35b-a3b-q6-b580x3",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop2.qwen4-35b-a3b-ud-q6_k_xl",
     "name": "desktop2.qwen4-35b-a3b-ud-q6_k_xl",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -1507,6 +1642,15 @@
     "maxOutputTokens": 16384
   },
   {
+    "id": "desktop2.qwen4-35b-a3b-ud-q6_k_xl-xemaya-b580x3",
+    "name": "desktop2.qwen4-35b-a3b-ud-q6_k_xl-xemaya-b580x3",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
     "id": "desktop2.qwen4-b580-0",
     "name": "desktop2.qwen4-b580-0",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
@@ -1536,6 +1680,15 @@
   {
     "id": "desktop2.qwen4-q6",
     "name": "desktop2.qwen4-q6",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": true,
+    "maxInputTokens": 245760,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop2.qwen4-q6-xemaya-b580x3",
+    "name": "desktop2.qwen4-q6-xemaya-b580x3",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": true,
@@ -1726,6 +1879,60 @@
   {
     "id": "desktop3.qwen2.5:0.5b-instruct",
     "name": "desktop3.qwen2.5:0.5b-instruct",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop3.strata-gemma-4-26b-a4b",
+    "name": "desktop3.strata-gemma-4-26b-a4b",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop3.strata-gemma-4-26b-a4b:Q4_K_XL",
+    "name": "desktop3.strata-gemma-4-26b-a4b:Q4_K_XL",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop3.strata-gemma-4:26b",
+    "name": "desktop3.strata-gemma-4:26b",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop3.strata-qwen4-35b-a3b",
+    "name": "desktop3.strata-qwen4-35b-a3b",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop3.strata-qwen4-35b-a3b:Q4_K_XL",
+    "name": "desktop3.strata-qwen4-35b-a3b:Q4_K_XL",
+    "url": "https://server.tailc63ae8.ts.net:4444/v1",
+    "toolCalling": true,
+    "vision": false,
+    "maxInputTokens": 16384,
+    "maxOutputTokens": 16384
+  },
+  {
+    "id": "desktop3.strata-qwen4:35b",
+    "name": "desktop3.strata-qwen4:35b",
     "url": "https://server.tailc63ae8.ts.net:4444/v1",
     "toolCalling": true,
     "vision": false,
